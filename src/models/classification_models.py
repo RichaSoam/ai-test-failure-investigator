@@ -1,7 +1,12 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    field_validator,
+)
 
 
 FailureCategory = Literal[
@@ -33,3 +38,19 @@ class FailureClassification(BaseModel):
     recommended_investigation: str
 
     needs_more_evidence: bool
+
+    @field_validator("recommended_investigation", mode="before")
+    @classmethod
+    def normalise_investigation(cls, value):
+        if isinstance(value, list):
+            return " ".join(str(item) for item in value)
+
+        return value
+
+    @field_validator("evidence", mode="before")
+    @classmethod
+    def normalise_evidence(cls, value):
+        if isinstance(value, str):
+            return [value]
+
+        return value

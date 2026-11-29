@@ -1,0 +1,47 @@
+[
+  {
+    "scenario_id": "customer;scn-018",
+    "scenario": "Delete a customer",
+    "error": "1 validation error for FailureClassification\nevidence\n  Input should be a valid list [type=list_type, input_value=\"Watir::Wait::TimeoutErro...block in click_element'\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type"
+  },
+  {
+    "scenario_id": "customer;scn-023",
+    "scenario": "Verify customer status",
+    "error": "1 validation error for FailureClassification\nevidence\n  Input should be a valid list [type=list_type, input_value='Watir::Wait::TimeoutErro...res/customer.feature:78', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type"
+  },
+  {
+    "scenario_id": "search;scn-033",
+    "scenario": "Sort search results",
+    "error": "1 validation error for FailureClassification\nevidence\n  Input should be a valid list [type=list_type, input_value=\"Net::HTTPFatalError: 503...:in `block in run_step'\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type"
+  },
+  {
+    "scenario_id": "orders;scn-043",
+    "scenario": "Cancel an order",
+    "error": "1 validation error for FailureClassification\nevidence\n  Input should be a valid list [type=list_type, input_value=\"Net::ReadTimeout: Read t...block in click_element'\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type"
+  },
+  {
+    "scenario_id": "profile;scn-068",
+    "scenario": "Update email address",
+    "error": "1 validation error for FailureClassification\nevidence\n  Input should be a valid list [type=list_type, input_value=\"Selenium::WebDriver::Err...block in click_element'\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type"
+  },
+  {
+    "scenario_id": "profile;scn-073",
+    "scenario": "View user preferences",
+    "error": "1 validation error for FailureClassification\nevidence\n  Input should be a valid list [type=list_type, input_value=\"Selenium::WebDriver::Err...:in `block in run_step'\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type"
+  },
+  {
+    "scenario_id": "profile;scn-078",
+    "scenario": "Verify profile audit history",
+    "error": "1 validation error for FailureClassification\nevidence\n  Input should be a valid list [type=list_type, input_value=\"OCIError: Database conne...:in `block in run_step'\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type"
+  },
+  {
+    "scenario_id": "reports;scn-083",
+    "scenario": "Filter report by date",
+    "error": "1 validation error for FailureClassification\nevidence\n  Input should be a valid list [type=list_type, input_value=\"ActiveRecord::RecordNotU...:in `block in run_step'\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type"
+  },
+  {
+    "scenario_id": "api;scn-093",
+    "scenario": "Create customer through API",
+    "error": "1 validation error for FailureClassification\nevidence\n  Input should be a valid list [type=list_type, input_value='RSpec::Expectations::Exp...50.0 but received 175.0', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type"
+  }
+]

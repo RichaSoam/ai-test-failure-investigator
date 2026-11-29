@@ -1,0 +1,380 @@
+[
+  {
+    "execution_id": "EXEC-001",
+    "scenario_id": "login;scn-003",
+    "feature": "User Login",
+    "scenario": "Login with blank username",
+    "line": 16,
+    "classification": {
+      "category": "locator",
+      "confidence": 0.78,
+      "likely_cause": "The test attempted to click a 'Login button' that Watir could not locate on the page.",
+      "reasoning": "The error message is a Watir::Exception::UnknownObjectException stating 'Login button was not found', which directly indicates the element could not be found using the provided locator. No evidence of timing or async loading is present to suggest a synchronization issue.",
+      "evidence": [
+        "Watir::Exception::UnknownObjectException: Login button was not found",
+        "from features/login.feature:18:in `block in run_step'"
+      ],
+      "recommended_investigation": "1. Verify the selector used for the Login button in the step definition (common_steps.rb:42). 2. Confirm the button exists on the page under the test conditions (e.g., correct page, correct state). 3. Check for dynamic IDs or changes in the DOM that could make the locator outdated. 4. If the button appears after a delay, consider adding an explicit wait before clicking.",
+      "needs_more_evidence": false
+    }
+  },
+  {
+    "execution_id": "EXEC-001",
+    "scenario_id": "login;scn-008",
+    "feature": "User Login",
+    "scenario": "Logout successfully",
+    "line": 31,
+    "classification": {
+      "category": "locator",
+      "confidence": 0.78,
+      "likely_cause": "The test could not locate the Submit button element on the page.",
+      "reasoning": "The failure message is a Watir::Exception::UnknownObjectException stating \"Submit button was not found\". This directly indicates that the element locator used in the step did not match any element in the DOM at the time of execution. No evidence of timing or async loading is provided, so the most parsimonious explanation is a locator problem.",
+      "evidence": [
+        "Watir::Exception::UnknownObjectException: Submit button was not found",
+        "from features/login.feature:33:in `block in run_step'"
+      ],
+      "recommended_investigation": "1. Review the selector used for the Submit button in the step definition (common_steps.rb line 42). 2. Verify that the page under test actually contains a button with the expected identifier/text at that point. 3. Check for any recent UI changes that may have altered the button's attributes. 4. If the element appears after a delay, consider adding an explicit wait or using Watir's built\u2011in waiting mechanisms.",
+      "needs_more_evidence": false
+    }
+  },
+  {
+    "execution_id": "EXEC-001",
+    "scenario_id": "login;scn-013",
+    "feature": "User Login",
+    "scenario": "Login with inactive account",
+    "line": 46,
+    "classification": {
+      "category": "synchronization",
+      "confidence": 0.86,
+      "likely_cause": "The step timed out waiting for the target element to become available before performing a click, indicating a timing or readiness issue.",
+      "reasoning": "The error is a Watir::Wait::TimeoutError triggered during a click action. This exception occurs when Watir's wait for an element (or condition) exceeds its timeout, which is typical of synchronization problems such as the element not being rendered, hidden, or not yet interactable at the moment of the click. No evidence points to a missing locator, backend failure, or environment issue.",
+      "evidence": [
+        "Watir::Wait::TimeoutError: Timed out waiting for search results",
+        "from features/login.feature:48:in `block in run_step'",
+        "from /synthetic/project/features/step_definitions/common_steps.rb:42:in `block in click_element'"
+      ],
+      "recommended_investigation": "Review the page load and element rendering timing at step line 48. Verify the locator used in click_element is correct and consider adding explicit waits or increasing the timeout. Check if any animations or asynchronous requests delay the element's availability.",
+      "needs_more_evidence": false
+    }
+  },
+  {
+    "execution_id": "EXEC-001",
+    "scenario_id": "search;scn-028",
+    "feature": "Search",
+    "scenario": "Search product by ID",
+    "line": 91,
+    "classification": {
+      "category": "synchronization",
+      "confidence": 0.86,
+      "likely_cause": "The test waited for a UI element (profile content) that never became ready within the default timeout, causing a Watir::Wait::TimeoutError.",
+      "reasoning": "The error message is a timeout from Watir, indicating the script was waiting for a condition (profile content) that was not satisfied. No evidence points to a missing locator, API failure, or environment issue, so the most direct explanation is a timing/synchronization problem.",
+      "evidence": [
+        "Watir::Wait::TimeoutError: Timed out waiting for profile content",
+        "from features/search.feature:93:in `block in run_step'",
+        "from /synthetic/project/features/step_definitions/common_steps.rb:42:in `block in click_element'"
+      ],
+      "recommended_investigation": "Review the wait implementation for the profile content element. Verify that the element appears under normal conditions, consider increasing the timeout, adding explicit waits for page load or AJAX completion, and ensure the click triggers the expected UI change.",
+      "needs_more_evidence": false
+    }
+  },
+  {
+    "execution_id": "EXEC-001",
+    "scenario_id": "payments;scn-053",
+    "feature": "Payments",
+    "scenario": "Make a successful payment",
+    "line": 166,
+    "classification": {
+      "category": "locator",
+      "confidence": 0.78,
+      "likely_cause": "The test step attempted to click an element that Watir could not find on the page.",
+      "reasoning": "The error message is a Watir::Exception::UnknownObjectException stating \"Unable to locate search result element\". This directly indicates that the element selector used in the step definition did not match any element at the time of execution. No evidence of timing or async loading is present, and the stack trace points to the click_element helper, not to a timeout or stale element scenario.",
+      "evidence": [
+        "Watir::Exception::UnknownObjectException: Unable to locate search result element",
+        "from features/payments.feature:168:in `block in run_step'",
+        "from /synthetic/project/features/step_definitions/common_steps.rb:42:in `block in click_element'"
+      ],
+      "recommended_investigation": "Review the locator used for the 'search result' element in the step definition. Confirm that the element exists on the page under the test conditions. Check for dynamic IDs or text that may have changed. If the element appears after a delay, consider adding an explicit wait before clicking.",
+      "needs_more_evidence": false
+    }
+  },
+  {
+    "execution_id": "EXEC-001",
+    "scenario_id": "payments;scn-058",
+    "feature": "Payments",
+    "scenario": "Verify payment receipt",
+    "line": 181,
+    "classification": {
+      "category": "locator",
+      "confidence": 0.78,
+      "likely_cause": "The step attempted to click an element identified as the product result, but Watir raised UnknownObjectException indicating the element could not be found on the page.",
+      "reasoning": "The error message explicitly states \"Unable to locate product result element\" and the stack trace shows the failure occurring during a click operation. No timing or async information is provided, so the primary evidence points to a problem with the element locator or its presence in the DOM at the moment of execution.",
+      "evidence": [
+        "Watir::Exception::UnknownObjectException: Unable to locate product result element",
+        "from /synthetic/project/features/step_definitions/common_steps.rb:42:in `block in click_element'"
+      ],
+      "recommended_investigation": "1. Verify that the locator used for the product result element is correct (e.g., CSS/XPath, text, attributes). 2. Confirm the element exists on the page at the step's execution point (inspect the page source or use a debugger). 3. If the element appears after an asynchronous load, consider adding an explicit wait or using Watir's built\u2011in waiting mechanisms before clicking. 4. Check for any recent UI changes that might have altered the element's identifier.",
+      "needs_more_evidence": false
+    }
+  },
+  {
+    "execution_id": "EXEC-001",
+    "scenario_id": "payments;scn-063",
+    "feature": "Payments",
+    "scenario": "Verify payment amount",
+    "line": 196,
+    "classification": {
+      "category": "locator",
+      "confidence": 0.78,
+      "likely_cause": "The step tried to click a filter element that Watir could not find, indicating the locator (selector) is missing, incorrect, or does not match any element at runtime.",
+      "reasoning": "The error message is Watir::Exception::UnknownObjectException: Unable to locate filter element, raised directly from the click call. No timing or backend information is present, so the most direct evidence points to a locator problem.",
+      "evidence": [
+        "Watir::Exception::UnknownObjectException: Unable to locate filter element",
+        "from features/payments.feature:198:in `block in run_step'",
+        "from /synthetic/project/features/step_definitions/common_steps.rb:42:in `block in click_element'"
+      ],
+      "recommended_investigation": "1. Review the selector used for the filter element in the step definition. 2. Confirm the element exists in the DOM for the given page state. 3. Check for dynamic IDs or changes in the UI that could break the selector. 4. If the element appears after async loading, consider adding an explicit wait before clicking.",
+      "needs_more_evidence": false
+    }
+  },
+  {
+    "execution_id": "EXEC-001",
+    "scenario_id": "reports;scn-088",
+    "feature": "Reports",
+    "scenario": "Verify report pagination",
+    "line": 271,
+    "classification": {
+      "category": "test_data",
+      "confidence": 0.85,
+      "likely_cause": "The test tried to create a customer that already exists, causing the application to raise a RuntimeError",
+      "reasoning": "The error message is explicitly 'Customer already exists', which indicates a data conflict rather than a locator, sync, or environment issue. The failure occurs during a click action that likely triggers a create\u2011customer operation, so the root cause is duplicate or invalid test data.",
+      "evidence": [
+        "RuntimeError: Customer already exists",
+        "from features/reports.feature:273:in `block in run_step'"
+      ],
+      "recommended_investigation": "Check the test data setup for this scenario. Ensure a unique customer identifier is generated or that any pre\u2011existing customer is removed before the step runs. Review the step definition to see if it assumes a clean state.",
+      "needs_more_evidence": false
+    }
+  },
+  {
+    "execution_id": "EXEC-001",
+    "scenario_id": "search;scn-038",
+    "feature": "Search",
+    "scenario": "Verify search suggestions",
+    "line": 121,
+    "classification": {
+      "category": "api_backend",
+      "confidence": 0.78,
+      "likely_cause": "The step that clicks an element raised a RuntimeError with the message \"Customer service returned an unsuccessful response\", indicating a backend service call failed.",
+      "reasoning": "The stack trace shows the failure occurring inside the custom step `click_element` after Watir attempted a click. The exception message explicitly mentions an unsuccessful response from a \"Customer service\", which points to a backend/API problem rather than a locator or synchronization issue.",
+      "evidence": [
+        "RuntimeError: Customer service returned an unsuccessful response",
+        "from /synthetic/project/features/step_definitions/common_steps.rb:42:in `block in click_element'",
+        "from /synthetic/project/vendor/bundle/ruby/gems/watir-7.3.0/lib/watir/elements/element.rb:120:in `click'"
+      ],
+      "recommended_investigation": "Check the health and logs of the Customer service API invoked by the click action. Verify that the endpoint URL, request payload, and authentication are correct for the test environment. Inspect network traces to see the HTTP response code and body returned at the time of failure. Confirm whether the service was temporarily unavailable or returned an error status (e.g., 5xx).",
+      "needs_more_evidence": false
+    }
+  },
+  {
+    "execution_id": "EXEC-001",
+    "scenario_id": "orders;scn-048",
+    "feature": "Order Management",
+    "scenario": "Export order details",
+    "line": 151,
+    "classification": {
+      "category": "synchronization",
+      "confidence": 0.85,
+      "likely_cause": "The click action waited 30 seconds for the target element to become interactable but timed out, indicating the UI was not ready when the step executed.",
+      "reasoning": "The error message is a Watir Timeout::Error raised during a click operation. Watir raises this when the element does not satisfy the required state (present, enabled, visible) within the default wait timeout. No evidence of missing locator or backend failure is present; the stack trace points to the click method, a classic synchronization symptom.",
+      "evidence": [
+        "Timeout::Error: Request timed out after 30 seconds",
+        "from /synthetic/project/vendor/bundle/ruby/gems/watir-7.3.0/lib/watir/elements/element.rb:120:in `click'",
+        "from /synthetic/project/vendor/bundle/ruby/gems/selenium-webdriver-4.20.0/lib/selenium/webdriver/common/element.rb:75:in `click'"
+      ],
+      "recommended_investigation": "Verify that the element being clicked is present and enabled at the moment of the step (e.g., add explicit wait or increase timeout). Check for any animations, loading spinners, or asynchronous requests that may delay the element's readiness. Review the locator used in the step to ensure it uniquely identifies the intended element.",
+      "needs_more_evidence": false
+    }
+  },
+  {
+    "execution_id": "EXEC-001",
+    "scenario_id": "api;scn-098",
+    "feature": "API Integration",
+    "scenario": "Verify invalid API token",
+    "line": 301,
+    "classification": {
+      "category": "test_data",
+      "confidence": 0.6,
+      "likely_cause": "The test expects a payment status of 'successful' but the system returned 'pending', indicating the test data or expected value is incorrect for this scenario.",
+      "reasoning": "The failure is an RSpec expectation mismatch, not a locator, sync, API, or environment error. The click action succeeded, and the stack trace shows no element-not-found or timeout. The only observable fact is that the actual payment status differs from the expected one, which points to a problem with the test's expected data or assumptions rather than the application itself.",
+      "evidence": [
+        "RSpec::Expectations::ExpectationNotMetError: Expected payment status successful but received pending",
+        "from features/api.feature:303",
+        "click_element succeeded (no NoSuchElement or timeout errors)"
+      ],
+      "recommended_investigation": "Review the test data/setup for this scenario to ensure the correct token and payment conditions are used. Confirm the expected payment status for an invalid API token; adjust the expectation if 'pending' is the correct outcome. Check any fixtures or mocks that provide the payment status value.",
+      "needs_more_evidence": false
+    }
+  },
+  {
+    "execution_id": "EXEC-001",
+    "scenario_id": "customer;scn-018",
+    "feature": "Customer Management",
+    "scenario": "Delete a customer",
+    "line": 61,
+    "classification": {
+      "category": "synchronization",
+      "confidence": 0.86,
+      "likely_cause": "The test waited for an element (order details) that never became present within the default timeout, causing a Watir::Wait::TimeoutError.",
+      "reasoning": "The error message is a Watir::Wait::TimeoutError, which occurs when a wait condition (e.g., element visibility or existence) is not satisfied in time. No API or locator errors are shown; the stack trace points to a click action that was preceded by a wait for the element.",
+      "evidence": [
+        "Watir::Wait::TimeoutError: Timed out waiting for order details\\n\\tfrom features/customer.feature:63:in `block in run_step'\\n\\tfrom /synthetic/project/features/step_definitions/common_steps.rb:42:in `block in click_element'"
+      ],
+      "recommended_investigation": "1. Review the wait condition used before the click (e.g., wait_until_present, wait_until_visible).\\n2. Verify that the locator for the order details element is correct and still valid in the UI.\\n3. Check if the page/component loads asynchronously and may need a longer timeout or explicit wait for network activity.\\n4. Examine application logs or network traces to see if the order details are delayed or failing to render.\\n5. Consider adding retry logic or increasing the Watir timeout for this step.",
+      "needs_more_evidence": false
+    }
+  },
+  {
+    "execution_id": "EXEC-001",
+    "scenario_id": "customer;scn-023",
+    "feature": "Customer Management",
+    "scenario": "Verify customer status",
+    "line": 76,
+    "classification": {
+      "category": "synchronization",
+      "confidence": 0.86,
+      "likely_cause": "The test waited for report content that never appeared within the default timeout, causing a Watir::Wait::TimeoutError.",
+      "reasoning": "The error_message is a Watir::Wait::TimeoutError, which is raised when a wait condition (e.g., element presence or text) is not satisfied in time. This points to a timing or asynchronous loading issue rather than a missing locator or backend failure.",
+      "evidence": [
+        "Watir::Wait::TimeoutError: Timed out waiting for report content\n\tfrom features/customer.feature:78:in `block in run_step'"
+      ],
+      "recommended_investigation": "1. Verify that the report content is loaded asynchronously and determine its typical load time.\n2. Check the locator used for the report element to ensure it targets the correct element.\n3. Consider increasing the Watir wait timeout or adding an explicit wait for the specific condition.\n4. Review network performance or server response times that could delay content rendering.\n5. Run the scenario with browser dev tools open to see if any JavaScript errors prevent the report from rendering.",
+      "needs_more_evidence": false
+    }
+  },
+  {
+    "execution_id": "EXEC-001",
+    "scenario_id": "search;scn-033",
+    "feature": "Search",
+    "scenario": "Sort search results",
+    "line": 106,
+    "classification": {
+      "category": "api_backend",
+      "confidence": 0.86,
+      "likely_cause": "The click action triggered an HTTP request that received a 503 Service Unavailable response, indicating a backend service outage or failure.",
+      "reasoning": "The error message is a Net::HTTPFatalError with status 503, which is a server\u2011side HTTP response. No locator, timing, or UI evidence is present, so the failure points to the backend service rather than the test framework or UI synchronization.",
+      "evidence": [
+        "Net::HTTPFatalError: 503 Service Unavailable"
+      ],
+      "recommended_investigation": "Verify the health and availability of the backend service/API that the click interacts with; check server logs, network connectivity, and any recent deployments or outages around the test execution time.",
+      "needs_more_evidence": false
+    }
+  },
+  {
+    "execution_id": "EXEC-001",
+    "scenario_id": "orders;scn-043",
+    "feature": "Order Management",
+    "scenario": "Cancel an order",
+    "line": 136,
+    "classification": {
+      "category": "api_backend",
+      "confidence": 0.95,
+      "likely_cause": "The test timed out while attempting to call the order service, indicating the backend API did not respond within the expected time frame.",
+      "reasoning": "The error_message contains a Net::ReadTimeout raised during the step that clicks an element, which triggers a call to the order service. This points to a backend communication issue rather than a UI locator or synchronization problem.",
+      "evidence": [
+        "Net::ReadTimeout: Read timeout while calling order service\n\tfrom features/orders.feature:138:in `block in run_step'"
+      ],
+      "recommended_investigation": "1. Check the health and logs of the order service for latency or errors at the time of test execution.\n2. Verify network connectivity between the test runner and the service endpoint.\n3. Review timeout settings in the test framework and consider increasing them if appropriate.\n4. Ensure the service is deployed and reachable in the test environment.\n5. Look for recent deployments or configuration changes that might affect service response time.",
+      "needs_more_evidence": false
+    }
+  },
+  {
+    "execution_id": "EXEC-001",
+    "scenario_id": "profile;scn-068",
+    "feature": "User Profile",
+    "scenario": "Update email address",
+    "line": 211,
+    "classification": {
+      "category": "environment",
+      "confidence": 0.86,
+      "likely_cause": "The WebDriver session was terminated before the click action could be performed, causing a NoSuchDriverError.",
+      "reasoning": "The error message explicitly states \"Browser session is no longer available,\" which indicates the browser/driver process ended unexpectedly. This points to an issue with the execution environment (browser, driver, or infrastructure) rather than a locator, synchronization, or data problem.",
+      "evidence": [
+        "Selenium::WebDriver::Error::NoSuchDriverError: Browser session is no longer available\n\tfrom features/profile.feature:213:in `block in run_step'"
+      ],
+      "recommended_investigation": "Review Selenium/Watir driver logs and system resource usage around the failure time. Verify that the browser process is not being killed by the OS or CI environment, check for driver version mismatches, session timeout settings, and any recent changes to the test infrastructure. Reproduce locally with the same driver/browser versions to see if the session loss is repeatable.",
+      "needs_more_evidence": false
+    }
+  },
+  {
+    "execution_id": "EXEC-001",
+    "scenario_id": "profile;scn-073",
+    "feature": "User Profile",
+    "scenario": "View user preferences",
+    "line": 226,
+    "classification": {
+      "category": "environment",
+      "confidence": 0.86,
+      "likely_cause": "The browser driver lost its connection during the click action, indicating a problem with the execution environment (e.g., driver crash, browser instability, or network interruption).",
+      "reasoning": "The error message explicitly states \"Connection to browser driver was lost\" which points to a failure in the driver or underlying infrastructure rather than a missing element or test data issue. No evidence of locator problems or backend errors is present.",
+      "evidence": [
+        "Selenium::WebDriver::Error::WebDriverError: Connection to browser driver was lost\n\tfrom features/profile.feature:228:in `block in run_step'"
+      ],
+      "recommended_investigation": "Review browser driver logs and system resource usage around the failure time; verify driver and browser version compatibility; check for intermittent network or VM/container instability; consider increasing driver timeout settings.",
+      "needs_more_evidence": false
+    }
+  },
+  {
+    "execution_id": "EXEC-001",
+    "scenario_id": "profile;scn-078",
+    "feature": "User Profile",
+    "scenario": "Verify profile audit history",
+    "line": 241,
+    "classification": {
+      "category": "api_backend",
+      "confidence": 0.92,
+      "likely_cause": "Oracle database connection could not be established when the step attempted to click the element, causing an OCIError",
+      "reasoning": "The failure record contains an OCIError stating \"Database connection could not be established\" which directly points to a backend database connectivity problem, not a UI locator or timing issue. The stack trace shows the error propagating from the step definition during a click action, indicating the click triggered a backend call that failed due to DB connectivity.",
+      "evidence": [
+        "OCIError: Database connection could not be established\n\tfrom features/profile.feature:243:in `block in run_step'"
+      ],
+      "recommended_investigation": "Verify that the Oracle database server is up and reachable from the test environment, check connection strings, credentials, network/firewall rules, and any connection pool limits. Review recent DB logs for errors around the test execution time.",
+      "needs_more_evidence": false
+    }
+  },
+  {
+    "execution_id": "EXEC-001",
+    "scenario_id": "reports;scn-083",
+    "feature": "Reports",
+    "scenario": "Filter report by date",
+    "line": 256,
+    "classification": {
+      "category": "test_data",
+      "confidence": 0.92,
+      "likely_cause": "The test attempted to create a customer with an email that already exists, violating a unique constraint in the database.",
+      "reasoning": "The failure message is an ActiveRecord::RecordNotUnique exception indicating a duplicate email address. This points to the test providing or reusing data that is not unique rather than a UI synchronization or environment issue.",
+      "evidence": [
+        "ActiveRecord::RecordNotUnique: Duplicate customer email address\n\tfrom features/reports.feature:258:in `block in run_step'"
+      ],
+      "recommended_investigation": "Check the test data setup for this scenario. Ensure that the email used for the customer is generated uniquely for each run or that the database is cleaned/reset before the test. Review fixtures/factories and any data seeding steps that might create the same email twice.",
+      "needs_more_evidence": false
+    }
+  },
+  {
+    "execution_id": "EXEC-001",
+    "scenario_id": "api;scn-093",
+    "feature": "API Integration",
+    "scenario": "Create customer through API",
+    "line": 286,
+    "classification": {
+      "category": "application_defect",
+      "confidence": 0.82,
+      "likely_cause": "The application returned a total amount of 175.0 instead of the expected 150.0, causing the expectation to fail.",
+      "reasoning": "The failure is an RSpec expectation mismatch, not a timeout, missing element, or backend connectivity error. The observed value differs from the expected business rule, indicating incorrect application behavior.",
+      "evidence": [
+        "RSpec::Expectations::ExpectationNotMetError: Expected total 150.0 but received 175.0"
+      ],
+      "recommended_investigation": "Review the calculation logic that produces the total, verify the input data used in the API request, and check for any recent changes that could affect the total computation.",
+      "needs_more_evidence": false
+    }
+  }
+]

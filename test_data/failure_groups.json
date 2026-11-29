@@ -1,0 +1,307 @@
+{
+  "execution_id": "EXEC-001",
+  "total_failures": 20,
+  "total_groups": 10,
+  "groups": [
+    {
+      "group_id": "FG-001",
+      "exception_type": "Watir::Exception::UnknownObjectException",
+      "source_method": "common_steps.rb:block in click_element",
+      "scenario_count": 5,
+      "scenario_ids": [
+        "login;scn-003",
+        "login;scn-008",
+        "payments;scn-053",
+        "payments;scn-058",
+        "payments;scn-063"
+      ],
+      "scenarios": [
+        {
+          "scenario_id": "login;scn-003",
+          "feature": "User Login",
+          "scenario": "Login with blank username",
+          "uri": "features/login.feature",
+          "line": 16,
+          "error_summary": "Watir::Exception::UnknownObjectException: Login button was not found"
+        },
+        {
+          "scenario_id": "login;scn-008",
+          "feature": "User Login",
+          "scenario": "Logout successfully",
+          "uri": "features/login.feature",
+          "line": 31,
+          "error_summary": "Watir::Exception::UnknownObjectException: Submit button was not found"
+        },
+        {
+          "scenario_id": "payments;scn-053",
+          "feature": "Payments",
+          "scenario": "Make a successful payment",
+          "uri": "features/payments.feature",
+          "line": 166,
+          "error_summary": "Watir::Exception::UnknownObjectException: Unable to locate search result element"
+        },
+        {
+          "scenario_id": "payments;scn-058",
+          "feature": "Payments",
+          "scenario": "Verify payment receipt",
+          "uri": "features/payments.feature",
+          "line": 181,
+          "error_summary": "Watir::Exception::UnknownObjectException: Unable to locate product result element"
+        },
+        {
+          "scenario_id": "payments;scn-063",
+          "feature": "Payments",
+          "scenario": "Verify payment amount",
+          "uri": "features/payments.feature",
+          "line": 196,
+          "error_summary": "Watir::Exception::UnknownObjectException: Unable to locate filter element"
+        }
+      ],
+      "relationship": "potentially_related",
+      "root_cause_confirmed": false
+    },
+    {
+      "group_id": "FG-002",
+      "exception_type": "Watir::Wait::TimeoutError",
+      "source_method": "common_steps.rb:block in click_element",
+      "scenario_count": 4,
+      "scenario_ids": [
+        "login;scn-013",
+        "customer;scn-018",
+        "customer;scn-023",
+        "search;scn-028"
+      ],
+      "scenarios": [
+        {
+          "scenario_id": "login;scn-013",
+          "feature": "User Login",
+          "scenario": "Login with inactive account",
+          "uri": "features/login.feature",
+          "line": 46,
+          "error_summary": "Watir::Wait::TimeoutError: Timed out waiting for search results"
+        },
+        {
+          "scenario_id": "customer;scn-018",
+          "feature": "Customer Management",
+          "scenario": "Delete a customer",
+          "uri": "features/customer.feature",
+          "line": 61,
+          "error_summary": "Watir::Wait::TimeoutError: Timed out waiting for order details"
+        },
+        {
+          "scenario_id": "customer;scn-023",
+          "feature": "Customer Management",
+          "scenario": "Verify customer status",
+          "uri": "features/customer.feature",
+          "line": 76,
+          "error_summary": "Watir::Wait::TimeoutError: Timed out waiting for report content"
+        },
+        {
+          "scenario_id": "search;scn-028",
+          "feature": "Search",
+          "scenario": "Search product by ID",
+          "uri": "features/search.feature",
+          "line": 91,
+          "error_summary": "Watir::Wait::TimeoutError: Timed out waiting for profile content"
+        }
+      ],
+      "relationship": "potentially_related",
+      "root_cause_confirmed": false
+    },
+    {
+      "group_id": "FG-003",
+      "exception_type": "Net::HTTPFatalError",
+      "source_method": "common_steps.rb:block in click_element",
+      "scenario_count": 1,
+      "scenario_ids": [
+        "search;scn-033"
+      ],
+      "scenarios": [
+        {
+          "scenario_id": "search;scn-033",
+          "feature": "Search",
+          "scenario": "Sort search results",
+          "uri": "features/search.feature",
+          "line": 106,
+          "error_summary": "Net::HTTPFatalError: 503 Service Unavailable"
+        }
+      ],
+      "relationship": "single_failure",
+      "root_cause_confirmed": false
+    },
+    {
+      "group_id": "FG-004",
+      "exception_type": "RuntimeError",
+      "source_method": "common_steps.rb:block in click_element",
+      "scenario_count": 2,
+      "scenario_ids": [
+        "search;scn-038",
+        "reports;scn-088"
+      ],
+      "scenarios": [
+        {
+          "scenario_id": "search;scn-038",
+          "feature": "Search",
+          "scenario": "Verify search suggestions",
+          "uri": "features/search.feature",
+          "line": 121,
+          "error_summary": "RuntimeError: Customer service returned an unsuccessful response"
+        },
+        {
+          "scenario_id": "reports;scn-088",
+          "feature": "Reports",
+          "scenario": "Verify report pagination",
+          "uri": "features/reports.feature",
+          "line": 271,
+          "error_summary": "RuntimeError: Customer already exists"
+        }
+      ],
+      "relationship": "potentially_related",
+      "root_cause_confirmed": false
+    },
+    {
+      "group_id": "FG-005",
+      "exception_type": "UnknownError",
+      "source_method": "common_steps.rb:block in click_element",
+      "scenario_count": 2,
+      "scenario_ids": [
+        "orders;scn-043",
+        "reports;scn-083"
+      ],
+      "scenarios": [
+        {
+          "scenario_id": "orders;scn-043",
+          "feature": "Order Management",
+          "scenario": "Cancel an order",
+          "uri": "features/orders.feature",
+          "line": 136,
+          "error_summary": "Net::ReadTimeout: Read timeout while calling order service"
+        },
+        {
+          "scenario_id": "reports;scn-083",
+          "feature": "Reports",
+          "scenario": "Filter report by date",
+          "uri": "features/reports.feature",
+          "line": 256,
+          "error_summary": "ActiveRecord::RecordNotUnique: Duplicate customer email address"
+        }
+      ],
+      "relationship": "potentially_related",
+      "root_cause_confirmed": false
+    },
+    {
+      "group_id": "FG-006",
+      "exception_type": "Timeout::Error",
+      "source_method": "common_steps.rb:block in click_element",
+      "scenario_count": 1,
+      "scenario_ids": [
+        "orders;scn-048"
+      ],
+      "scenarios": [
+        {
+          "scenario_id": "orders;scn-048",
+          "feature": "Order Management",
+          "scenario": "Export order details",
+          "uri": "features/orders.feature",
+          "line": 151,
+          "error_summary": "Timeout::Error: Request timed out after 30 seconds"
+        }
+      ],
+      "relationship": "single_failure",
+      "root_cause_confirmed": false
+    },
+    {
+      "group_id": "FG-007",
+      "exception_type": "Selenium::WebDriver::Error::NoSuchDriverError",
+      "source_method": "common_steps.rb:block in click_element",
+      "scenario_count": 1,
+      "scenario_ids": [
+        "profile;scn-068"
+      ],
+      "scenarios": [
+        {
+          "scenario_id": "profile;scn-068",
+          "feature": "User Profile",
+          "scenario": "Update email address",
+          "uri": "features/profile.feature",
+          "line": 211,
+          "error_summary": "Selenium::WebDriver::Error::NoSuchDriverError: Browser session is no longer available"
+        }
+      ],
+      "relationship": "single_failure",
+      "root_cause_confirmed": false
+    },
+    {
+      "group_id": "FG-008",
+      "exception_type": "Selenium::WebDriver::Error::WebDriverError",
+      "source_method": "common_steps.rb:block in click_element",
+      "scenario_count": 1,
+      "scenario_ids": [
+        "profile;scn-073"
+      ],
+      "scenarios": [
+        {
+          "scenario_id": "profile;scn-073",
+          "feature": "User Profile",
+          "scenario": "View user preferences",
+          "uri": "features/profile.feature",
+          "line": 226,
+          "error_summary": "Selenium::WebDriver::Error::WebDriverError: Connection to browser driver was lost"
+        }
+      ],
+      "relationship": "single_failure",
+      "root_cause_confirmed": false
+    },
+    {
+      "group_id": "FG-009",
+      "exception_type": "OCIError",
+      "source_method": "common_steps.rb:block in click_element",
+      "scenario_count": 1,
+      "scenario_ids": [
+        "profile;scn-078"
+      ],
+      "scenarios": [
+        {
+          "scenario_id": "profile;scn-078",
+          "feature": "User Profile",
+          "scenario": "Verify profile audit history",
+          "uri": "features/profile.feature",
+          "line": 241,
+          "error_summary": "OCIError: Database connection could not be established"
+        }
+      ],
+      "relationship": "single_failure",
+      "root_cause_confirmed": false
+    },
+    {
+      "group_id": "FG-010",
+      "exception_type": "RSpec::Expectations::ExpectationNotMetError",
+      "source_method": "common_steps.rb:block in click_element",
+      "scenario_count": 2,
+      "scenario_ids": [
+        "api;scn-093",
+        "api;scn-098"
+      ],
+      "scenarios": [
+        {
+          "scenario_id": "api;scn-093",
+          "feature": "API Integration",
+          "scenario": "Create customer through API",
+          "uri": "features/api.feature",
+          "line": 286,
+          "error_summary": "RSpec::Expectations::ExpectationNotMetError: Expected total 150.0 but received 175.0"
+        },
+        {
+          "scenario_id": "api;scn-098",
+          "feature": "API Integration",
+          "scenario": "Verify invalid API token",
+          "uri": "features/api.feature",
+          "line": 301,
+          "error_summary": "RSpec::Expectations::ExpectationNotMetError: Expected payment status successful but received pending"
+        }
+      ],
+      "relationship": "potentially_related",
+      "root_cause_confirmed": false
+    }
+  ]
+}

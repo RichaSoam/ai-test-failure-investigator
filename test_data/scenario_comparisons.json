@@ -1,0 +1,2066 @@
+{
+  "execution_id": "EXEC-001",
+  "total_scenarios": 100,
+  "total_passed": 80,
+  "total_failed": 20,
+  "total_comparisons": 20,
+  "comparisons_with_passed_evidence": 20,
+  "comparisons_without_passed_evidence": 0,
+  "comparisons": [
+    {
+      "failed_scenario_id": "login;scn-003",
+      "failed_scenario": "Login with blank username",
+      "feature": "User Login",
+      "strong_matches": [
+        {
+          "scenario_id": "login;scn-004",
+          "scenario": "Login with blank password",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.5,
+          "status": "passed"
+        }
+      ],
+      "strong_match_count": 1,
+      "feature_context_matches": [
+        {
+          "scenario_id": "login;scn-001",
+          "scenario": "Login with valid credentials",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-002",
+          "scenario": "Login with invalid password",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-006",
+          "scenario": "Login with expired password",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-009",
+          "scenario": "Login after logout",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-011",
+          "scenario": "Login with special characters",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-005",
+          "scenario": "Verify account lockout",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-007",
+          "scenario": "Verify remember me",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-010",
+          "scenario": "Verify session timeout",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-012",
+          "scenario": "Verify password masking",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        }
+      ],
+      "feature_context_match_count": 9,
+      "cross_feature_matches": [],
+      "cross_feature_match_count": 0,
+      "total_related_passed": 10,
+      "comparison_status": "supporting_passed_evidence_found"
+    },
+    {
+      "failed_scenario_id": "login;scn-008",
+      "failed_scenario": "Logout successfully",
+      "feature": "User Login",
+      "strong_matches": [],
+      "strong_match_count": 0,
+      "feature_context_matches": [
+        {
+          "scenario_id": "login;scn-009",
+          "scenario": "Login after logout",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.25,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-001",
+          "scenario": "Login with valid credentials",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-002",
+          "scenario": "Login with invalid password",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-004",
+          "scenario": "Login with blank password",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-005",
+          "scenario": "Verify account lockout",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-006",
+          "scenario": "Login with expired password",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-007",
+          "scenario": "Verify remember me",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-010",
+          "scenario": "Verify session timeout",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-011",
+          "scenario": "Login with special characters",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-012",
+          "scenario": "Verify password masking",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        }
+      ],
+      "feature_context_match_count": 10,
+      "cross_feature_matches": [],
+      "cross_feature_match_count": 0,
+      "total_related_passed": 10,
+      "comparison_status": "supporting_passed_evidence_found"
+    },
+    {
+      "failed_scenario_id": "login;scn-013",
+      "failed_scenario": "Login with inactive account",
+      "feature": "User Login",
+      "strong_matches": [],
+      "strong_match_count": 0,
+      "feature_context_matches": [
+        {
+          "scenario_id": "login;scn-001",
+          "scenario": "Login with valid credentials",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-002",
+          "scenario": "Login with invalid password",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-004",
+          "scenario": "Login with blank password",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-005",
+          "scenario": "Verify account lockout",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-006",
+          "scenario": "Login with expired password",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-009",
+          "scenario": "Login after logout",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-011",
+          "scenario": "Login with special characters",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-007",
+          "scenario": "Verify remember me",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-010",
+          "scenario": "Verify session timeout",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "login;scn-012",
+          "scenario": "Verify password masking",
+          "feature": "User Login",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        }
+      ],
+      "feature_context_match_count": 10,
+      "cross_feature_matches": [],
+      "cross_feature_match_count": 0,
+      "total_related_passed": 10,
+      "comparison_status": "supporting_passed_evidence_found"
+    },
+    {
+      "failed_scenario_id": "customer;scn-018",
+      "failed_scenario": "Delete a customer",
+      "feature": "Customer Management",
+      "strong_matches": [],
+      "strong_match_count": 0,
+      "feature_context_matches": [
+        {
+          "scenario_id": "customer;scn-014",
+          "scenario": "Create a new customer",
+          "feature": "Customer Management",
+          "same_feature": true,
+          "name_similarity": 0.25,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "customer;scn-015",
+          "scenario": "Update customer details",
+          "feature": "Customer Management",
+          "same_feature": true,
+          "name_similarity": 0.25,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "customer;scn-021",
+          "scenario": "View customer details",
+          "feature": "Customer Management",
+          "same_feature": true,
+          "name_similarity": 0.25,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "customer;scn-022",
+          "scenario": "Update customer address",
+          "feature": "Customer Management",
+          "same_feature": true,
+          "name_similarity": 0.25,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "customer;scn-024",
+          "scenario": "Export customer details",
+          "feature": "Customer Management",
+          "same_feature": true,
+          "name_similarity": 0.25,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "customer;scn-016",
+          "scenario": "Search customer by name",
+          "feature": "Customer Management",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "customer;scn-017",
+          "scenario": "Search customer by ID",
+          "feature": "Customer Management",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "customer;scn-019",
+          "scenario": "Verify mandatory customer fields",
+          "feature": "Customer Management",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "customer;scn-020",
+          "scenario": "Create customer with duplicate email",
+          "feature": "Customer Management",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "customer;scn-026",
+          "scenario": "Verify customer audit history",
+          "feature": "Customer Management",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "customer;scn-025",
+          "scenario": "Filter active customers",
+          "feature": "Customer Management",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        }
+      ],
+      "feature_context_match_count": 11,
+      "cross_feature_matches": [
+        {
+          "scenario_id": "api;scn-095",
+          "scenario": "Delete customer through API",
+          "feature": "API Integration",
+          "same_feature": false,
+          "name_similarity": 0.5,
+          "status": "passed"
+        }
+      ],
+      "cross_feature_match_count": 1,
+      "total_related_passed": 12,
+      "comparison_status": "supporting_passed_evidence_found"
+    },
+    {
+      "failed_scenario_id": "customer;scn-023",
+      "failed_scenario": "Verify customer status",
+      "feature": "Customer Management",
+      "strong_matches": [
+        {
+          "scenario_id": "customer;scn-019",
+          "scenario": "Verify mandatory customer fields",
+          "feature": "Customer Management",
+          "same_feature": true,
+          "name_similarity": 0.4,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "customer;scn-026",
+          "scenario": "Verify customer audit history",
+          "feature": "Customer Management",
+          "same_feature": true,
+          "name_similarity": 0.4,
+          "status": "passed"
+        }
+      ],
+      "strong_match_count": 2,
+      "feature_context_matches": [
+        {
+          "scenario_id": "customer;scn-014",
+          "scenario": "Create a new customer",
+          "feature": "Customer Management",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "customer;scn-015",
+          "scenario": "Update customer details",
+          "feature": "Customer Management",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "customer;scn-021",
+          "scenario": "View customer details",
+          "feature": "Customer Management",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "customer;scn-022",
+          "scenario": "Update customer address",
+          "feature": "Customer Management",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "customer;scn-024",
+          "scenario": "Export customer details",
+          "feature": "Customer Management",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "customer;scn-016",
+          "scenario": "Search customer by name",
+          "feature": "Customer Management",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "customer;scn-017",
+          "scenario": "Search customer by ID",
+          "feature": "Customer Management",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "customer;scn-020",
+          "scenario": "Create customer with duplicate email",
+          "feature": "Customer Management",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "customer;scn-025",
+          "scenario": "Filter active customers",
+          "feature": "Customer Management",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        }
+      ],
+      "feature_context_match_count": 9,
+      "cross_feature_matches": [
+        {
+          "scenario_id": "orders;scn-044",
+          "scenario": "Verify order status",
+          "feature": "Order Management",
+          "same_feature": false,
+          "name_similarity": 0.5,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-061",
+          "scenario": "Verify payment status",
+          "feature": "Payments",
+          "same_feature": false,
+          "name_similarity": 0.5,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "api;scn-100",
+          "scenario": "Verify API response status",
+          "feature": "API Integration",
+          "same_feature": false,
+          "name_similarity": 0.4,
+          "status": "passed"
+        }
+      ],
+      "cross_feature_match_count": 3,
+      "total_related_passed": 14,
+      "comparison_status": "supporting_passed_evidence_found"
+    },
+    {
+      "failed_scenario_id": "search;scn-028",
+      "failed_scenario": "Search product by ID",
+      "feature": "Search",
+      "strong_matches": [
+        {
+          "scenario_id": "search;scn-027",
+          "scenario": "Search product by name",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.6,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-037",
+          "scenario": "Search inactive product",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.4,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-036",
+          "scenario": "Search recently added product",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.333,
+          "status": "passed"
+        }
+      ],
+      "strong_match_count": 3,
+      "feature_context_matches": [
+        {
+          "scenario_id": "search;scn-029",
+          "scenario": "Search with partial text",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-031",
+          "scenario": "Search with special characters",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-032",
+          "scenario": "Filter search results",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-034",
+          "scenario": "Search with blank input",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-039",
+          "scenario": "Clear search filters",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-030",
+          "scenario": "Search with no matching result",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.143,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-035",
+          "scenario": "Verify pagination",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        }
+      ],
+      "feature_context_match_count": 7,
+      "cross_feature_matches": [
+        {
+          "scenario_id": "customer;scn-017",
+          "scenario": "Search customer by ID",
+          "feature": "Customer Management",
+          "same_feature": false,
+          "name_similarity": 0.6,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "orders;scn-045",
+          "scenario": "Search order by ID",
+          "feature": "Order Management",
+          "same_feature": false,
+          "name_similarity": 0.6,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "customer;scn-016",
+          "scenario": "Search customer by name",
+          "feature": "Customer Management",
+          "same_feature": false,
+          "name_similarity": 0.333,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "orders;scn-046",
+          "scenario": "Search orders by date",
+          "feature": "Order Management",
+          "same_feature": false,
+          "name_similarity": 0.333,
+          "status": "passed"
+        }
+      ],
+      "cross_feature_match_count": 4,
+      "total_related_passed": 14,
+      "comparison_status": "supporting_passed_evidence_found"
+    },
+    {
+      "failed_scenario_id": "search;scn-033",
+      "failed_scenario": "Sort search results",
+      "feature": "Search",
+      "strong_matches": [
+        {
+          "scenario_id": "search;scn-032",
+          "scenario": "Filter search results",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.5,
+          "status": "passed"
+        }
+      ],
+      "strong_match_count": 1,
+      "feature_context_matches": [
+        {
+          "scenario_id": "search;scn-029",
+          "scenario": "Search with partial text",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-031",
+          "scenario": "Search with special characters",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-034",
+          "scenario": "Search with blank input",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-037",
+          "scenario": "Search inactive product",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-039",
+          "scenario": "Clear search filters",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-027",
+          "scenario": "Search product by name",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-030",
+          "scenario": "Search with no matching result",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-036",
+          "scenario": "Search recently added product",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-035",
+          "scenario": "Verify pagination",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        }
+      ],
+      "feature_context_match_count": 9,
+      "cross_feature_matches": [],
+      "cross_feature_match_count": 0,
+      "total_related_passed": 10,
+      "comparison_status": "supporting_passed_evidence_found"
+    },
+    {
+      "failed_scenario_id": "search;scn-038",
+      "failed_scenario": "Verify search suggestions",
+      "feature": "Search",
+      "strong_matches": [],
+      "strong_match_count": 0,
+      "feature_context_matches": [
+        {
+          "scenario_id": "search;scn-035",
+          "scenario": "Verify pagination",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.25,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-029",
+          "scenario": "Search with partial text",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-031",
+          "scenario": "Search with special characters",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-032",
+          "scenario": "Filter search results",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-034",
+          "scenario": "Search with blank input",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-037",
+          "scenario": "Search inactive product",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-039",
+          "scenario": "Clear search filters",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-027",
+          "scenario": "Search product by name",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-030",
+          "scenario": "Search with no matching result",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "search;scn-036",
+          "scenario": "Search recently added product",
+          "feature": "Search",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        }
+      ],
+      "feature_context_match_count": 10,
+      "cross_feature_matches": [],
+      "cross_feature_match_count": 0,
+      "total_related_passed": 10,
+      "comparison_status": "supporting_passed_evidence_found"
+    },
+    {
+      "failed_scenario_id": "orders;scn-043",
+      "failed_scenario": "Cancel an order",
+      "feature": "Order Management",
+      "strong_matches": [],
+      "strong_match_count": 0,
+      "feature_context_matches": [
+        {
+          "scenario_id": "orders;scn-040",
+          "scenario": "Create a new order",
+          "feature": "Order Management",
+          "same_feature": true,
+          "name_similarity": 0.25,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "orders;scn-041",
+          "scenario": "View order details",
+          "feature": "Order Management",
+          "same_feature": true,
+          "name_similarity": 0.25,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "orders;scn-042",
+          "scenario": "Update order quantity",
+          "feature": "Order Management",
+          "same_feature": true,
+          "name_similarity": 0.25,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "orders;scn-044",
+          "scenario": "Verify order status",
+          "feature": "Order Management",
+          "same_feature": true,
+          "name_similarity": 0.25,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "orders;scn-047",
+          "scenario": "Verify order history",
+          "feature": "Order Management",
+          "same_feature": true,
+          "name_similarity": 0.25,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "orders;scn-050",
+          "scenario": "Verify order total",
+          "feature": "Order Management",
+          "same_feature": true,
+          "name_similarity": 0.25,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "orders;scn-052",
+          "scenario": "Verify order confirmation",
+          "feature": "Order Management",
+          "same_feature": true,
+          "name_similarity": 0.25,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "orders;scn-045",
+          "scenario": "Search order by ID",
+          "feature": "Order Management",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "orders;scn-049",
+          "scenario": "Create order with invalid product",
+          "feature": "Order Management",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "orders;scn-046",
+          "scenario": "Search orders by date",
+          "feature": "Order Management",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "orders;scn-051",
+          "scenario": "Update delivery address",
+          "feature": "Order Management",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        }
+      ],
+      "feature_context_match_count": 11,
+      "cross_feature_matches": [
+        {
+          "scenario_id": "payments;scn-064",
+          "scenario": "Cancel payment",
+          "feature": "Payments",
+          "same_feature": false,
+          "name_similarity": 0.333,
+          "status": "passed"
+        }
+      ],
+      "cross_feature_match_count": 1,
+      "total_related_passed": 12,
+      "comparison_status": "supporting_passed_evidence_found"
+    },
+    {
+      "failed_scenario_id": "orders;scn-048",
+      "failed_scenario": "Export order details",
+      "feature": "Order Management",
+      "strong_matches": [
+        {
+          "scenario_id": "orders;scn-041",
+          "scenario": "View order details",
+          "feature": "Order Management",
+          "same_feature": true,
+          "name_similarity": 0.5,
+          "status": "passed"
+        }
+      ],
+      "strong_match_count": 1,
+      "feature_context_matches": [
+        {
+          "scenario_id": "orders;scn-040",
+          "scenario": "Create a new order",
+          "feature": "Order Management",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "orders;scn-042",
+          "scenario": "Update order quantity",
+          "feature": "Order Management",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "orders;scn-044",
+          "scenario": "Verify order status",
+          "feature": "Order Management",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "orders;scn-047",
+          "scenario": "Verify order history",
+          "feature": "Order Management",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "orders;scn-050",
+          "scenario": "Verify order total",
+          "feature": "Order Management",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "orders;scn-052",
+          "scenario": "Verify order confirmation",
+          "feature": "Order Management",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "orders;scn-045",
+          "scenario": "Search order by ID",
+          "feature": "Order Management",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "orders;scn-049",
+          "scenario": "Create order with invalid product",
+          "feature": "Order Management",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "orders;scn-046",
+          "scenario": "Search orders by date",
+          "feature": "Order Management",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "orders;scn-051",
+          "scenario": "Update delivery address",
+          "feature": "Order Management",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        }
+      ],
+      "feature_context_match_count": 10,
+      "cross_feature_matches": [
+        {
+          "scenario_id": "customer;scn-024",
+          "scenario": "Export customer details",
+          "feature": "Customer Management",
+          "same_feature": false,
+          "name_similarity": 0.5,
+          "status": "passed"
+        }
+      ],
+      "cross_feature_match_count": 1,
+      "total_related_passed": 12,
+      "comparison_status": "supporting_passed_evidence_found"
+    },
+    {
+      "failed_scenario_id": "payments;scn-053",
+      "failed_scenario": "Make a successful payment",
+      "feature": "Payments",
+      "strong_matches": [
+        {
+          "scenario_id": "payments;scn-059",
+          "scenario": "Make payment with invalid card",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.4,
+          "status": "passed"
+        }
+      ],
+      "strong_match_count": 1,
+      "feature_context_matches": [
+        {
+          "scenario_id": "payments;scn-057",
+          "scenario": "Refund a payment",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.25,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-064",
+          "scenario": "Cancel payment",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.25,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-054",
+          "scenario": "Verify declined payment",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-055",
+          "scenario": "Verify payment timeout",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-056",
+          "scenario": "View payment history",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-061",
+          "scenario": "Verify payment status",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-062",
+          "scenario": "Retry a failed payment",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-060",
+          "scenario": "Verify duplicate payment prevention",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-065",
+          "scenario": "Verify payment audit history",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        }
+      ],
+      "feature_context_match_count": 9,
+      "cross_feature_matches": [],
+      "cross_feature_match_count": 0,
+      "total_related_passed": 10,
+      "comparison_status": "supporting_passed_evidence_found"
+    },
+    {
+      "failed_scenario_id": "payments;scn-058",
+      "failed_scenario": "Verify payment receipt",
+      "feature": "Payments",
+      "strong_matches": [
+        {
+          "scenario_id": "payments;scn-054",
+          "scenario": "Verify declined payment",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.5,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-055",
+          "scenario": "Verify payment timeout",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.5,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-061",
+          "scenario": "Verify payment status",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.5,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-060",
+          "scenario": "Verify duplicate payment prevention",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.4,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-065",
+          "scenario": "Verify payment audit history",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.4,
+          "status": "passed"
+        }
+      ],
+      "strong_match_count": 5,
+      "feature_context_matches": [
+        {
+          "scenario_id": "payments;scn-057",
+          "scenario": "Refund a payment",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.25,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-064",
+          "scenario": "Cancel payment",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.25,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-056",
+          "scenario": "View payment history",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-062",
+          "scenario": "Retry a failed payment",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-059",
+          "scenario": "Make payment with invalid card",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        }
+      ],
+      "feature_context_match_count": 5,
+      "cross_feature_matches": [],
+      "cross_feature_match_count": 0,
+      "total_related_passed": 10,
+      "comparison_status": "supporting_passed_evidence_found"
+    },
+    {
+      "failed_scenario_id": "payments;scn-063",
+      "failed_scenario": "Verify payment amount",
+      "feature": "Payments",
+      "strong_matches": [
+        {
+          "scenario_id": "payments;scn-054",
+          "scenario": "Verify declined payment",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.5,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-055",
+          "scenario": "Verify payment timeout",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.5,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-061",
+          "scenario": "Verify payment status",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.5,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-060",
+          "scenario": "Verify duplicate payment prevention",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.4,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-065",
+          "scenario": "Verify payment audit history",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.4,
+          "status": "passed"
+        }
+      ],
+      "strong_match_count": 5,
+      "feature_context_matches": [
+        {
+          "scenario_id": "payments;scn-057",
+          "scenario": "Refund a payment",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.25,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-064",
+          "scenario": "Cancel payment",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.25,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-056",
+          "scenario": "View payment history",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-062",
+          "scenario": "Retry a failed payment",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-059",
+          "scenario": "Make payment with invalid card",
+          "feature": "Payments",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        }
+      ],
+      "feature_context_match_count": 5,
+      "cross_feature_matches": [],
+      "cross_feature_match_count": 0,
+      "total_related_passed": 10,
+      "comparison_status": "supporting_passed_evidence_found"
+    },
+    {
+      "failed_scenario_id": "profile;scn-068",
+      "failed_scenario": "Update email address",
+      "feature": "User Profile",
+      "strong_matches": [],
+      "strong_match_count": 0,
+      "feature_context_matches": [
+        {
+          "scenario_id": "profile;scn-067",
+          "scenario": "Update profile name",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-072",
+          "scenario": "Update phone number",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-074",
+          "scenario": "Update notification settings",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-066",
+          "scenario": "View user profile",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-069",
+          "scenario": "Change password",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-070",
+          "scenario": "Upload profile picture",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-071",
+          "scenario": "Verify profile mandatory fields",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-075",
+          "scenario": "Verify profile permissions",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-076",
+          "scenario": "Deactivate profile",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-077",
+          "scenario": "Reactivate profile",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        }
+      ],
+      "feature_context_match_count": 10,
+      "cross_feature_matches": [
+        {
+          "scenario_id": "customer;scn-022",
+          "scenario": "Update customer address",
+          "feature": "Customer Management",
+          "same_feature": false,
+          "name_similarity": 0.5,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "orders;scn-051",
+          "scenario": "Update delivery address",
+          "feature": "Order Management",
+          "same_feature": false,
+          "name_similarity": 0.5,
+          "status": "passed"
+        }
+      ],
+      "cross_feature_match_count": 2,
+      "total_related_passed": 12,
+      "comparison_status": "supporting_passed_evidence_found"
+    },
+    {
+      "failed_scenario_id": "profile;scn-073",
+      "failed_scenario": "View user preferences",
+      "feature": "User Profile",
+      "strong_matches": [
+        {
+          "scenario_id": "profile;scn-066",
+          "scenario": "View user profile",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.5,
+          "status": "passed"
+        }
+      ],
+      "strong_match_count": 1,
+      "feature_context_matches": [
+        {
+          "scenario_id": "profile;scn-067",
+          "scenario": "Update profile name",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-069",
+          "scenario": "Change password",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-070",
+          "scenario": "Upload profile picture",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-071",
+          "scenario": "Verify profile mandatory fields",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-072",
+          "scenario": "Update phone number",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-074",
+          "scenario": "Update notification settings",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-075",
+          "scenario": "Verify profile permissions",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-076",
+          "scenario": "Deactivate profile",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-077",
+          "scenario": "Reactivate profile",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        }
+      ],
+      "feature_context_match_count": 9,
+      "cross_feature_matches": [],
+      "cross_feature_match_count": 0,
+      "total_related_passed": 10,
+      "comparison_status": "supporting_passed_evidence_found"
+    },
+    {
+      "failed_scenario_id": "profile;scn-078",
+      "failed_scenario": "Verify profile audit history",
+      "feature": "User Profile",
+      "strong_matches": [
+        {
+          "scenario_id": "profile;scn-075",
+          "scenario": "Verify profile permissions",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.4,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-071",
+          "scenario": "Verify profile mandatory fields",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.333,
+          "status": "passed"
+        }
+      ],
+      "strong_match_count": 2,
+      "feature_context_matches": [
+        {
+          "scenario_id": "profile;scn-076",
+          "scenario": "Deactivate profile",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-077",
+          "scenario": "Reactivate profile",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-066",
+          "scenario": "View user profile",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-067",
+          "scenario": "Update profile name",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-070",
+          "scenario": "Upload profile picture",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-069",
+          "scenario": "Change password",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-072",
+          "scenario": "Update phone number",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "profile;scn-074",
+          "scenario": "Update notification settings",
+          "feature": "User Profile",
+          "same_feature": true,
+          "name_similarity": 0.0,
+          "status": "passed"
+        }
+      ],
+      "feature_context_match_count": 8,
+      "cross_feature_matches": [
+        {
+          "scenario_id": "customer;scn-026",
+          "scenario": "Verify customer audit history",
+          "feature": "Customer Management",
+          "same_feature": false,
+          "name_similarity": 0.6,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "payments;scn-065",
+          "scenario": "Verify payment audit history",
+          "feature": "Payments",
+          "same_feature": false,
+          "name_similarity": 0.6,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "orders;scn-047",
+          "scenario": "Verify order history",
+          "feature": "Order Management",
+          "same_feature": false,
+          "name_similarity": 0.4,
+          "status": "passed"
+        }
+      ],
+      "cross_feature_match_count": 3,
+      "total_related_passed": 13,
+      "comparison_status": "supporting_passed_evidence_found"
+    },
+    {
+      "failed_scenario_id": "reports;scn-083",
+      "failed_scenario": "Filter report by date",
+      "feature": "Reports",
+      "strong_matches": [],
+      "strong_match_count": 0,
+      "feature_context_matches": [
+        {
+          "scenario_id": "reports;scn-089",
+          "scenario": "Schedule a report",
+          "feature": "Reports",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "reports;scn-079",
+          "scenario": "Generate daily report",
+          "feature": "Reports",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "reports;scn-080",
+          "scenario": "Generate monthly report",
+          "feature": "Reports",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "reports;scn-084",
+          "scenario": "Verify report totals",
+          "feature": "Reports",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "reports;scn-085",
+          "scenario": "Generate customer report",
+          "feature": "Reports",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "reports;scn-086",
+          "scenario": "Generate order report",
+          "feature": "Reports",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "reports;scn-087",
+          "scenario": "Generate payment report",
+          "feature": "Reports",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "reports;scn-090",
+          "scenario": "Download scheduled report",
+          "feature": "Reports",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "reports;scn-091",
+          "scenario": "Verify report permissions",
+          "feature": "Reports",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "reports;scn-081",
+          "scenario": "Export report as CSV",
+          "feature": "Reports",
+          "same_feature": true,
+          "name_similarity": 0.143,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "reports;scn-082",
+          "scenario": "Export report as PDF",
+          "feature": "Reports",
+          "same_feature": true,
+          "name_similarity": 0.143,
+          "status": "passed"
+        }
+      ],
+      "feature_context_match_count": 11,
+      "cross_feature_matches": [
+        {
+          "scenario_id": "orders;scn-046",
+          "scenario": "Search orders by date",
+          "feature": "Order Management",
+          "same_feature": false,
+          "name_similarity": 0.333,
+          "status": "passed"
+        }
+      ],
+      "cross_feature_match_count": 1,
+      "total_related_passed": 12,
+      "comparison_status": "supporting_passed_evidence_found"
+    },
+    {
+      "failed_scenario_id": "reports;scn-088",
+      "failed_scenario": "Verify report pagination",
+      "feature": "Reports",
+      "strong_matches": [
+        {
+          "scenario_id": "reports;scn-084",
+          "scenario": "Verify report totals",
+          "feature": "Reports",
+          "same_feature": true,
+          "name_similarity": 0.5,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "reports;scn-091",
+          "scenario": "Verify report permissions",
+          "feature": "Reports",
+          "same_feature": true,
+          "name_similarity": 0.5,
+          "status": "passed"
+        }
+      ],
+      "strong_match_count": 2,
+      "feature_context_matches": [
+        {
+          "scenario_id": "reports;scn-089",
+          "scenario": "Schedule a report",
+          "feature": "Reports",
+          "same_feature": true,
+          "name_similarity": 0.25,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "reports;scn-079",
+          "scenario": "Generate daily report",
+          "feature": "Reports",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "reports;scn-080",
+          "scenario": "Generate monthly report",
+          "feature": "Reports",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "reports;scn-085",
+          "scenario": "Generate customer report",
+          "feature": "Reports",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "reports;scn-086",
+          "scenario": "Generate order report",
+          "feature": "Reports",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "reports;scn-087",
+          "scenario": "Generate payment report",
+          "feature": "Reports",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "reports;scn-090",
+          "scenario": "Download scheduled report",
+          "feature": "Reports",
+          "same_feature": true,
+          "name_similarity": 0.2,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "reports;scn-081",
+          "scenario": "Export report as CSV",
+          "feature": "Reports",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "reports;scn-082",
+          "scenario": "Export report as PDF",
+          "feature": "Reports",
+          "same_feature": true,
+          "name_similarity": 0.167,
+          "status": "passed"
+        }
+      ],
+      "feature_context_match_count": 9,
+      "cross_feature_matches": [
+        {
+          "scenario_id": "search;scn-035",
+          "scenario": "Verify pagination",
+          "feature": "Search",
+          "same_feature": false,
+          "name_similarity": 0.667,
+          "status": "passed"
+        }
+      ],
+      "cross_feature_match_count": 1,
+      "total_related_passed": 12,
+      "comparison_status": "supporting_passed_evidence_found"
+    },
+    {
+      "failed_scenario_id": "api;scn-093",
+      "failed_scenario": "Create customer through API",
+      "feature": "API Integration",
+      "strong_matches": [
+        {
+          "scenario_id": "api;scn-092",
+          "scenario": "Retrieve customer through API",
+          "feature": "API Integration",
+          "same_feature": true,
+          "name_similarity": 0.6,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "api;scn-094",
+          "scenario": "Update customer through API",
+          "feature": "API Integration",
+          "same_feature": true,
+          "name_similarity": 0.6,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "api;scn-095",
+          "scenario": "Delete customer through API",
+          "feature": "API Integration",
+          "same_feature": true,
+          "name_similarity": 0.6,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "api;scn-097",
+          "scenario": "Create order through API",
+          "feature": "API Integration",
+          "same_feature": true,
+          "name_similarity": 0.6,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "api;scn-096",
+          "scenario": "Retrieve order through API",
+          "feature": "API Integration",
+          "same_feature": true,
+          "name_similarity": 0.333,
+          "status": "passed"
+        }
+      ],
+      "strong_match_count": 5,
+      "feature_context_matches": [
+        {
+          "scenario_id": "api;scn-099",
+          "scenario": "Verify API response schema",
+          "feature": "API Integration",
+          "same_feature": true,
+          "name_similarity": 0.143,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "api;scn-100",
+          "scenario": "Verify API response status",
+          "feature": "API Integration",
+          "same_feature": true,
+          "name_similarity": 0.143,
+          "status": "passed"
+        }
+      ],
+      "feature_context_match_count": 2,
+      "cross_feature_matches": [
+        {
+          "scenario_id": "customer;scn-014",
+          "scenario": "Create a new customer",
+          "feature": "Customer Management",
+          "same_feature": false,
+          "name_similarity": 0.4,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "customer;scn-020",
+          "scenario": "Create customer with duplicate email",
+          "feature": "Customer Management",
+          "same_feature": false,
+          "name_similarity": 0.333,
+          "status": "passed"
+        }
+      ],
+      "cross_feature_match_count": 2,
+      "total_related_passed": 9,
+      "comparison_status": "supporting_passed_evidence_found"
+    },
+    {
+      "failed_scenario_id": "api;scn-098",
+      "failed_scenario": "Verify invalid API token",
+      "feature": "API Integration",
+      "strong_matches": [
+        {
+          "scenario_id": "api;scn-099",
+          "scenario": "Verify API response schema",
+          "feature": "API Integration",
+          "same_feature": true,
+          "name_similarity": 0.333,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "api;scn-100",
+          "scenario": "Verify API response status",
+          "feature": "API Integration",
+          "same_feature": true,
+          "name_similarity": 0.333,
+          "status": "passed"
+        }
+      ],
+      "strong_match_count": 2,
+      "feature_context_matches": [
+        {
+          "scenario_id": "api;scn-092",
+          "scenario": "Retrieve customer through API",
+          "feature": "API Integration",
+          "same_feature": true,
+          "name_similarity": 0.143,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "api;scn-094",
+          "scenario": "Update customer through API",
+          "feature": "API Integration",
+          "same_feature": true,
+          "name_similarity": 0.143,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "api;scn-095",
+          "scenario": "Delete customer through API",
+          "feature": "API Integration",
+          "same_feature": true,
+          "name_similarity": 0.143,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "api;scn-096",
+          "scenario": "Retrieve order through API",
+          "feature": "API Integration",
+          "same_feature": true,
+          "name_similarity": 0.143,
+          "status": "passed"
+        },
+        {
+          "scenario_id": "api;scn-097",
+          "scenario": "Create order through API",
+          "feature": "API Integration",
+          "same_feature": true,
+          "name_similarity": 0.143,
+          "status": "passed"
+        }
+      ],
+      "feature_context_match_count": 5,
+      "cross_feature_matches": [],
+      "cross_feature_match_count": 0,
+      "total_related_passed": 7,
+      "comparison_status": "supporting_passed_evidence_found"
+    }
+  ]
+}

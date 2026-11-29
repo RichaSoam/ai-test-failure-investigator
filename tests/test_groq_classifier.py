@@ -1,4 +1,3 @@
-
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -112,3 +111,37 @@ def test_invalid_json_is_rejected():
             client=client,
             model="test-model",
         )
+
+
+def test_recommended_investigation_accepts_list():
+    result = FailureClassification(
+        category="api_backend",
+        confidence=0.85,
+        likely_cause="API returned an unexpected response.",
+        reasoning="The response did not match the expected result.",
+        evidence=["Unexpected API response"],
+        recommended_investigation=[
+            "Review the API response",
+            "Check the expected status code",
+        ],
+        needs_more_evidence=True,
+    )
+
+    assert isinstance(result.recommended_investigation, str)
+    assert "Review the API response" in result.recommended_investigation
+    assert "Check the expected status code" in result.recommended_investigation
+
+def test_evidence_accepts_string():
+    result = FailureClassification(
+        category="environment",
+        confidence=0.90,
+        likely_cause="Server returned HTTP 503.",
+        reasoning="The error indicates a service availability issue.",
+        evidence="Net::HTTPFatalError: 503 Service Unavailable",
+        recommended_investigation="Check server availability.",
+        needs_more_evidence=True,
+    )
+
+    assert isinstance(result.evidence, list)
+    assert len(result.evidence) == 1
+    assert "503" in result.evidence[0]

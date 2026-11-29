@@ -1,0 +1,233 @@
+{
+    "total_predictions": 20,
+    "total_expected": 20,
+    "matched_scenarios": 20,
+    "correct_predictions": 15,
+    "incorrect_predictions": 5,
+    "accuracy": 0.75,
+    "accuracy_percentage": 75.0,
+    "missing_predictions": [],
+    "unexpected_predictions": [],
+    "category_metrics": {
+        "api_backend": {
+            "true_positive": 3,
+            "false_positive": 1,
+            "false_negative": 1,
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1_score": 0.75
+        },
+        "application_defect": {
+            "true_positive": 1,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1_score": 0.6667
+        },
+        "environment": {
+            "true_positive": 2,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": 1.0,
+            "recall": 0.6667,
+            "f1_score": 0.8
+        },
+        "locator": {
+            "true_positive": 3,
+            "false_positive": 2,
+            "false_negative": 0,
+            "precision": 0.6,
+            "recall": 1.0,
+            "f1_score": 0.75
+        },
+        "synchronization": {
+            "true_positive": 4,
+            "false_positive": 1,
+            "false_negative": 2,
+            "precision": 0.8,
+            "recall": 0.6667,
+            "f1_score": 0.7273
+        },
+        "test_data": {
+            "true_positive": 2,
+            "false_positive": 1,
+            "false_negative": 0,
+            "precision": 0.6667,
+            "recall": 1.0,
+            "f1_score": 0.8
+        }
+    },
+    "confusion_matrix": {
+        "api_backend": {
+            "api_backend": 3,
+            "application_defect": 0,
+            "environment": 0,
+            "locator": 0,
+            "synchronization": 1,
+            "test_data": 0
+        },
+        "application_defect": {
+            "api_backend": 0,
+            "application_defect": 1,
+            "environment": 0,
+            "locator": 0,
+            "synchronization": 0,
+            "test_data": 1
+        },
+        "environment": {
+            "api_backend": 1,
+            "application_defect": 0,
+            "environment": 2,
+            "locator": 0,
+            "synchronization": 0,
+            "test_data": 0
+        },
+        "locator": {
+            "api_backend": 0,
+            "application_defect": 0,
+            "environment": 0,
+            "locator": 3,
+            "synchronization": 0,
+            "test_data": 0
+        },
+        "synchronization": {
+            "api_backend": 0,
+            "application_defect": 0,
+            "environment": 0,
+            "locator": 2,
+            "synchronization": 4,
+            "test_data": 0
+        },
+        "test_data": {
+            "api_backend": 0,
+            "application_defect": 0,
+            "environment": 0,
+            "locator": 0,
+            "synchronization": 0,
+            "test_data": 2
+        }
+    },
+    "scenario_comparisons": [
+        {
+            "scenario_id": "SCN-003",
+            "expected_category": "synchronization",
+            "predicted_category": "locator",
+            "correct": false
+        },
+        {
+            "scenario_id": "SCN-008",
+            "expected_category": "synchronization",
+            "predicted_category": "locator",
+            "correct": false
+        },
+        {
+            "scenario_id": "SCN-013",
+            "expected_category": "synchronization",
+            "predicted_category": "synchronization",
+            "correct": true
+        },
+        {
+            "scenario_id": "SCN-018",
+            "expected_category": "synchronization",
+            "predicted_category": "synchronization",
+            "correct": true
+        },
+        {
+            "scenario_id": "SCN-023",
+            "expected_category": "synchronization",
+            "predicted_category": "synchronization",
+            "correct": true
+        },
+        {
+            "scenario_id": "SCN-028",
+            "expected_category": "synchronization",
+            "predicted_category": "synchronization",
+            "correct": true
+        },
+        {
+            "scenario_id": "SCN-033",
+            "expected_category": "api_backend",
+            "predicted_category": "api_backend",
+            "correct": true
+        },
+        {
+            "scenario_id": "SCN-038",
+            "expected_category": "api_backend",
+            "predicted_category": "api_backend",
+            "correct": true
+        },
+        {
+            "scenario_id": "SCN-043",
+            "expected_category": "api_backend",
+            "predicted_category": "api_backend",
+            "correct": true
+        },
+        {
+            "scenario_id": "SCN-048",
+            "expected_category": "api_backend",
+            "predicted_category": "synchronization",
+            "correct": false
+        },
+        {
+            "scenario_id": "SCN-053",
+            "expected_category": "locator",
+            "predicted_category": "locator",
+            "correct": true
+        },
+        {
+            "scenario_id": "SCN-058",
+            "expected_category": "locator",
+            "predicted_category": "locator",
+            "correct": true
+        },
+        {
+            "scenario_id": "SCN-063",
+            "expected_category": "locator",
+            "predicted_category": "locator",
+            "correct": true
+        },
+        {
+            "scenario_id": "SCN-068",
+            "expected_category": "environment",
+            "predicted_category": "environment",
+            "correct": true
+        },
+        {
+            "scenario_id": "SCN-073",
+            "expected_category": "environment",
+            "predicted_category": "environment",
+            "correct": true
+        },
+        {
+            "scenario_id": "SCN-078",
+            "expected_category": "environment",
+            "predicted_category": "api_backend",
+            "correct": false
+        },
+        {
+            "scenario_id": "SCN-083",
+            "expected_category": "test_data",
+            "predicted_category": "test_data",
+            "correct": true
+        },
+        {
+            "scenario_id": "SCN-088",
+            "expected_category": "test_data",
+            "predicted_category": "test_data",
+            "correct": true
+        },
+        {
+            "scenario_id": "SCN-093",
+            "expected_category": "application_defect",
+            "predicted_category": "application_defect",
+            "correct": true
+        },
+        {
+            "scenario_id": "SCN-098",
+            "expected_category": "application_defect",
+            "predicted_category": "test_data",
+            "correct": false
+        }
+    ]
+}
