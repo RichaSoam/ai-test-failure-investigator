@@ -1,0 +1,1020 @@
+{
+  "report": {
+    "execution_id": "EXEC-001",
+    "application": "app_a",
+    "application_version": "2.1",
+    "total_failures": 20,
+    "investigated_failures": 15,
+    "insufficient_evidence_count": 0,
+    "investigations": [
+      {
+        "scenario_id": "login;scn-003",
+        "scenario_name": "Login with blank username",
+        "predicted_category": "locator",
+        "likely_cause": "The Login button is not present (or not interactable) at the moment the test tries to click it, most likely because the page has not finished rendering the button after the blank‑username state is entered.",
+        "confidence": 0.85,
+        "evidence": [
+          {
+            "source": "features/login.feature",
+            "description": "Watir::Exception::UnknownObjectException: Login button was not found (features/login.feature:18)",
+            "application": null,
+            "version": null,
+            "page_number": null,
+            "evidence_type": "failure_report"
+          },
+          {
+            "source": "known_defects.pdf",
+            "description": "Known defect APP-A-DEFECT-001 describing intermittent availability of the Login button in version 2.1, and related defect noting failures when the button is located too early due to server response time.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": 1,
+            "evidence_type": "application_knowledge"
+          },
+          {
+            "source": "human_feedback_log",
+            "description": "Human review corrected AI-predicted category from locator to synchronization for scenario login;scn-003, note: Synthetic test: human review identified a synchronization issue, rerun passed.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "historical_feedback"
+          }
+        ],
+        "alternative_explanations": [
+          {
+            "explanation": "Locator problem – selector may be outdated; UI state change – button could be disabled or hidden when username is blank; Environment issue – browser or network slowness could cause the element to be missing at click time.",
+            "supporting_evidence": []
+          }
+        ],
+        "missing_evidence": [
+          "Timestamped browser console/network logs showing when the Login button appears.",
+          "Screenshot or DOM snapshot taken at the moment of failure.",
+          "Confirmation of the exact locator used in common_steps.rb:42.",
+          "Information on whether the Login button is disabled when the username is blank (specification or UI behavior)."
+        ],
+        "recommended_action": [
+          "Add an explicit wait (e.g., browser.button(text: 'Login').wait_until(&:present?) ) before clicking the button.",
+          "Verify the locator in the step definition – ensure it is robust against dynamic attributes.",
+          "Capture diagnostics on failure: page screenshot, HTML dump, and timing logs to confirm whether the button appears later.",
+          "Check UI behavior for blank‑username state – confirm the button is enabled/visible; if it is intentionally disabled, adjust the test to expect that condition rather than clicking."
+        ],
+        "investigation_status": "likely_cause_identified",
+        "root_cause_confirmed": false
+      },
+      {
+        "scenario_id": "login;scn-008",
+        "scenario_name": "Logout successfully",
+        "predicted_category": "locator",
+        "likely_cause": "Synchronization issue – the test attempts to locate the “Submit” (or logout) button before the page has finished loading or before the button becomes present in the DOM.",
+        "confidence": 0.62,
+        "evidence": [
+          {
+            "source": "features/login.feature",
+            "description": "Watir::Exception::UnknownObjectException: Submit button was not found (features/login.feature:33)",
+            "application": null,
+            "version": null,
+            "page_number": null,
+            "evidence_type": "failure_report"
+          },
+          {
+            "source": "APP_A‑KNOWN_DEFECTS‑PAGE‑1‑CHUNK‑002",
+            "description": "UI automation may fail when attempting to locate or interact with the button too early. Observed impact: intermittent failures. Suggested investigation: check execution timestamps, page-load state, browser console output, server response time and whether the button eventually becomes available.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": 1,
+            "evidence_type": "application_knowledge"
+          },
+          {
+            "source": "APP_A‑LOGIN_SPECIFICATION‑PAGE‑1‑CHUNK‑002",
+            "description": "The Login button must become available after the page has completed loading and the required fields are ready. Automated tests should wait for the relevant page state rather than relying only on a fixed delay.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": 1,
+            "evidence_type": "application_knowledge"
+          },
+          {
+            "source": "human_feedback_id_1",
+            "description": "Human corrected AI‑predicted locator to synchronization for a similar login scenario (scenario_id: login;scn-003).",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "historical_feedback"
+          }
+        ],
+        "alternative_explanations": [
+          {
+            "explanation": "Locator mismatch – the selector used in the step definition may no longer match the button after a UI change.",
+            "supporting_evidence": []
+          }
+        ],
+        "missing_evidence": [
+          "Exact locator used for the button (CSS/XPath, text, id).",
+          "Screenshot or DOM snapshot at the moment of failure.",
+          "Page‑load timing data (timestamps, network timings).",
+          "Browser console logs for possible JavaScript errors.",
+          "Confirmation of the page/state the test is on when the step runs."
+        ],
+        "recommended_action": [
+          "Collect additional evidence: capture a screenshot/DOM dump on failure, record page‑load timestamps, and retrieve the locator string from the step definition (common_steps.rb line 42).",
+          "Validate the locator against the current UI (use browser dev tools).",
+          "Add explicit waiting: use Watir’s built‑in waiting (button.wait_until_present, wait_until { button.present? }) or a conditional wait for the page‑ready state before attempting to click.",
+          "Log page‑load state: include checks for browser.ready_state == \"complete\" and for any pending AJAX requests.",
+          "If after adding waits the test still fails, re‑examine the locator for possible UI changes."
+        ],
+        "investigation_status": "likely_cause_identified",
+        "root_cause_confirmed": false
+      },
+      {
+        "scenario_id": "login;scn-013",
+        "scenario_name": "Login with inactive account",
+        "predicted_category": "synchronization",
+        "likely_cause": "The test timed‑out while waiting for the Login button (or another target element) to become interactable. The timeout occurred during a click_element step, which suggests the element was not yet present, visible, or enabled when the click was attempted. This aligns with the known defect that UI automation may fail when attempting to locate or interact with the button too early and with the specification that the Login button must become available after the page has completed loading and the required fields are ready.",
+        "confidence": 0.71,
+        "evidence": [
+          {
+            "source": "test_execution_log",
+            "description": "Watir::Wait::TimeoutError: Timed out waiting for search results. Occurred at features/login.feature:48 (click step) and step_definitions/common_steps.rb:42 (generic click helper).",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "failure_report"
+          },
+          {
+            "source": "APP_A-KNOWN_DEFECTS-PAGE-1-CHUNK-002",
+            "description": "Known defect (APP_A‑KNOWN_DEFECTS‑PAGE‑1‑CHUNK‑002) stating that early interaction with the button can fail due to server response time.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": 1,
+            "evidence_type": "application_knowledge"
+          },
+          {
+            "source": "APP_A-LOGIN_SPECIFICATION-PAGE-1-CHUNK-002",
+            "description": "Specification excerpt (APP_A‑LOGIN_SPECIFICATION‑PAGE‑1‑CHUNK‑002) that the Login button becomes available only after page load and field readiness, and that tests should wait for the appropriate page state.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": 1,
+            "evidence_type": "application_knowledge"
+          },
+          {
+            "source": "historical_feedback",
+            "description": "Historical human‑reviewed feedback: a prior failure (login;scn-003) was initially classified as a locator issue but was corrected by a human to synchronization; after adding a wait the test passed.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "historical_feedback"
+          }
+        ],
+        "alternative_explanations": [
+          {
+            "explanation": "Locator mismatch – The inactive‑account UI might render a different button (e.g., disabled or with a different identifier). If the locator used by click_element does not match the element in this state, the wait would never succeed.",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "Backend/service delay – The server could be slow to respond for inactive accounts, causing the page (or the button) to load later than the default timeout.",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "Environment factors – Network latency, low‑end test machines, or browser performance issues could extend the time needed for the element to become ready.",
+            "supporting_evidence": []
+          }
+        ],
+        "missing_evidence": [
+          "A screenshot or DOM snapshot taken at the moment of failure to confirm whether the Login button was present, visible, and enabled.",
+          "Browser console logs or network‑request timings to verify server response time for the inactive‑account login request.",
+          "The exact locator string used in click_element for this step (to rule out a mismatch).",
+          "Information on the configured Watir timeout value and whether it was overridden for this step."
+        ],
+        "recommended_action": [
+          "Capture runtime diagnostics – Add a hook to take a screenshot and dump the page DOM when a Watir::Wait::TimeoutError occurs.",
+          "Validate the locator – Manually inspect the page for an inactive account and confirm that the locator used by the step matches the actual element (including any disabled state).",
+          "Add an explicit wait – Before the click, wait for the button to be present, visible, and enabled (e.g., button.wait_until(&:enabled?)).",
+          "Consider increasing the timeout for this step if server response times are known to be longer for inactive accounts.",
+          "Log network timing – Record the time between form submission and button availability to see if server latency is a factor."
+        ],
+        "investigation_status": "likely_cause_identified",
+        "root_cause_confirmed": false
+      },
+      {
+        "scenario_id": "search;scn-028",
+        "scenario_name": "Search product by ID",
+        "predicted_category": "synchronization",
+        "likely_cause": "The test timed‑out waiting for the “profile content” element to become present/visible. This suggests the page (or an AJAX request that populates the element) had not finished loading before the wait expired.",
+        "confidence": 0.74,
+        "evidence": [
+          {
+            "source": "test execution log",
+            "description": "Watir::Wait::TimeoutError: Timed out waiting for profile content",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "failure_report"
+          },
+          {
+            "source": "test execution log",
+            "description": "Stack trace points to step definition `click_element` in `common_steps.rb` and feature line `features/search.feature:93`",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "failure_report"
+          },
+          {
+            "source": "known_defects.pdf",
+            "description": "Known defect APP_A‑KNOWN_DEFECTS‑PAGE‑1‑CHUNK‑002 notes that server response time may cause UI automation to fail when attempting to locate or interact with the button too early.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": 1,
+            "evidence_type": "application_knowledge"
+          },
+          {
+            "source": "human review log",
+            "description": "Two prior cases (login;scn-003 and test;scn-001) were initially classified as locator problems but humans corrected them to synchronization issues, showing a pattern where timeout errors often stem from timing rather than bad locators.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "historical_feedback"
+          }
+        ],
+        "alternative_explanations": [
+          {
+            "explanation": "Locator problem – The selector for “profile content” could be outdated (e.g., UI change) causing the element never to be found.",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "Server/API failure – The backend request that should populate the profile content may have failed, leaving the element absent.",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "Environment issue – Browser version, network latency, or test‑environment load could delay page rendering.",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "Test data issue – The product ID used may not exist, causing the UI to display an error page without the expected element.",
+            "supporting_evidence": []
+          }
+        ],
+        "missing_evidence": [
+          "Screenshot or DOM snapshot at the moment of timeout.",
+          "Browser console logs (JavaScript errors, network failures).",
+          "Network trace showing response time for the request that should render the profile content.",
+          "Verification that the locator used for “profile content” matches the current DOM (e.g., via a quick manual inspection or a locator‑validation script).",
+          "Information about the test data (product ID) and whether it is guaranteed to exist in the test environment."
+        ],
+        "recommended_action": [
+          "Collect additional diagnostics – capture a screenshot, console log, and network trace when the failure occurs.",
+          "Validate the locator – confirm that the selector used for “profile content” matches the element in the current UI version.",
+          "Add or adjust explicit waits – consider waiting for a page‑load event, AJAX completion, or a specific network request before attempting the click.",
+          "Review server performance – check recent server response times for the search endpoint; if they are high, coordinate with the dev/ops team.",
+          "Confirm test data – ensure the product ID used in the scenario exists and is accessible in the test environment.",
+          "If after gathering the above evidence the timeout persists, incrementally increase the Watir timeout (e.g., from default 30 s to 45 s) and re‑run the scenario in a controlled environment to see if the failure is mitigated."
+        ],
+        "investigation_status": "likely_cause_identified",
+        "root_cause_confirmed": false
+      },
+      {
+        "scenario_id": "payments;scn-053",
+        "scenario_name": "Make a successful payment",
+        "predicted_category": "locator",
+        "likely_cause": "The step failed with a Watir::Exception::UnknownObjectException indicating that the element named search result could not be found at the moment the click was attempted. This could be caused by an inaccurate/changed locator or the element not being present yet because the page or a background request had not finished loading (synchronisation issue).",
+        "confidence": 0.62,
+        "evidence": [
+          {
+            "source": "features/payments.feature",
+            "description": "Watir::Exception::UnknownObjectException: Unable to locate search result element (features/payments.feature:168, step definition line 42).",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "failure_report"
+          },
+          {
+            "source": "click_element helper",
+            "description": "Stack trace points to the generic click_element helper, not to a timeout or stale-element exception.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "failure_report"
+          },
+          {
+            "source": "known_defects.pdf",
+            "description": "Known defect APP_A‑KNOWN_DEFECTS‑PAGE‑1‑CHUNK‑002 notes that UI automation may fail when attempting to locate or interact with the button too early due to server response time.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": 1,
+            "evidence_type": "application_knowledge"
+          },
+          {
+            "source": "human_reviewed_feedback",
+            "description": "Historical human‑reviewed feedback: two prior failures initially classified as locator problems were corrected to synchronization issues, indicating a pattern where early interaction attempts are mistaken for bad locators.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "historical_feedback"
+          }
+        ],
+        "alternative_explanations": [
+          {
+            "explanation": "Locator change / dynamic ID – The selector used for the “search result” element may have been updated in the UI (e.g., new CSS class or generated ID).",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "Environment / network slowness – A temporary slowdown (e.g., server latency, network hiccup) could delay the rendering of the element, causing the same exception.",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "Conditional rendering – The element might only appear after a preceding action (e.g., a successful API call) that sometimes fails, leading to the element never being added to the DOM.",
+            "supporting_evidence": []
+          }
+        ],
+        "missing_evidence": [
+          "Page‑load timestamps (when the step started vs. when the page finished loading).",
+          "Browser console logs for JavaScript errors that might prevent the element from being rendered.",
+          "Network logs (XHR / fetch timings) to confirm whether the server responded in time.",
+          "Screenshot / DOM snapshot taken at the moment of failure to see whether the element exists.",
+          "Locator definition (the exact selector used) to compare against the current UI markup."
+        ],
+        "recommended_action": [
+          "Capture additional diagnostics on the next run: page‑load timestamps, console output, network timing, and a screenshot/DOM dump at the failure point.",
+          "Validate the locator: retrieve the current HTML for the “search result” element and compare it with the selector used in click_element.",
+          "Add a robust wait before the click, e.g., Watir::Wait.until { browser.element(locator).present? } or use Watir’s built‑in wait_until_present.",
+          "If the element is conditionally rendered, ensure any prerequisite actions (API calls, UI updates) have completed before attempting the click.",
+          "Re‑run the scenario manually with the added diagnostics to determine whether the element ever appears and whether the locator matches."
+        ],
+        "investigation_status": "likely_cause_identified",
+        "root_cause_confirmed": false
+      },
+      {
+        "scenario_id": "payments;scn-058",
+        "scenario_name": "Verify payment receipt",
+        "predicted_category": "locator",
+        "likely_cause": "The step failed with a Watir::Exception::UnknownObjectException while trying to click the product result element. The evidence points to either a synchronization issue (element not present when clicked) or a locator mismatch.",
+        "confidence": 0.62,
+        "evidence": [
+          {
+            "source": "common_steps.rb",
+            "description": "Watir::Exception::UnknownObjectException: Unable to locate product result element (from common_steps.rb:42)",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "failure_report"
+          },
+          {
+            "source": "stack_trace",
+            "description": "Stack trace showing failure occurs during a click operation, no additional timing or async information is present.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "failure_report"
+          },
+          {
+            "source": "known_defects.pdf",
+            "description": "No known defect for the Payments module in version 2.1; the only documented defect concerns intermittent availability of the login button (APP-A-DEFECT-001).",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": 1,
+            "evidence_type": "application_knowledge"
+          },
+          {
+            "source": "human_reviewed_feedback",
+            "description": "Historical human‑reviewed feedback: two prior cases where AI labeled the failure as “locator” were corrected by humans to “synchronization” (scenario login;scn-003).",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "historical_feedback"
+          }
+        ],
+        "alternative_explanations": [
+          {
+            "explanation": "Locator mismatch / UI change – the CSS/XPath/text used to identify the product result element may be outdated after a UI redesign.",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "Environment / browser instability – browser version or network latency could cause the page to load incompletely, making the element unavailable.",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "Conditional rendering – the element may only appear after a user action or API response that was not triggered in the test flow.",
+            "supporting_evidence": []
+          }
+        ],
+        "missing_evidence": [
+          "The exact locator string used in the step definition.",
+          "A screenshot or DOM snapshot taken at the moment of failure.",
+          "Page‑load timing logs or network‑request timings for the Payments page.",
+          "Console logs that could reveal JavaScript errors preventing the element from rendering.",
+          "Information on whether the element appears only after an asynchronous request (e.g., AJAX call)."
+        ],
+        "recommended_action": [
+          "Capture additional diagnostics on the next run: take a screenshot and dump the page source immediately before the click step; record network and console logs.",
+          "Validate the locator manually (e.g., using browser dev tools) to confirm it matches the element on the Payments receipt page.",
+          "Add an explicit wait (or rely on Watir’s built‑in waiting) for the element to become present/visible before clicking, e.g., `browser.element(locator).wait_until(&:present?).click`.",
+          "If the element is rendered after an async request, consider waiting for that request to complete (e.g., wait for a specific XHR or a loading spinner to disappear).",
+          "Review recent UI change logs for the Payments module to see if the element’s identifier was altered."
+        ],
+        "investigation_status": "likely_cause_identified",
+        "root_cause_confirmed": false
+      },
+      {
+        "scenario_id": "payments;scn-063",
+        "scenario_name": "Verify payment amount",
+        "predicted_category": "locator",
+        "likely_cause": "The step attempted to click a filter element that Watir could not locate. Two plausible reasons are considered: (1) a synchronization issue where the element was not present or interactable at the time of the click, and (2) a locator problem where the selector may be incorrect, outdated, or mismatched to the DOM.",
+        "confidence": 0.62,
+        "evidence": [
+          {
+            "source": "features/payments.feature",
+            "description": "Watir::Exception::UnknownObjectException: Unable to locate filter element (features/payments.feature:198, step definition line 42).",
+            "application": null,
+            "version": null,
+            "page_number": null,
+            "evidence_type": "failure_report"
+          },
+          {
+            "source": "APP_A‑KNOWN_DEFECTS‑PAGE‑1‑CHUNK‑002",
+            "description": "Known defect note: server response time. UI automation may fail when attempting to locate or interact with the button too early. Suggested investigation: check execution timestamps, page‑load state, browser console output, server response time and whether the button eventually becomes available.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": 1,
+            "evidence_type": "application_knowledge"
+          },
+          {
+            "source": "human_feedback:login;scn-003",
+            "description": "Historical human‑reviewed feedback: two prior cases where AI labeled a failure as locator were corrected by humans to synchronization (e.g., scenario login;scn-003). This indicates a pattern of similar failures being due to timing rather than selector correctness.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "historical_feedback"
+          }
+        ],
+        "alternative_explanations": [
+          {
+            "explanation": "The selector used for the filter element is stale or malformed (e.g., changed CSS class, dynamic attribute).",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "The element is hidden behind another overlay or modal at the time of click.",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "The test is running on a slower environment causing race conditions unrelated to the application (environment issue).",
+            "supporting_evidence": []
+          }
+        ],
+        "missing_evidence": [
+          "DOM snapshot at the moment of failure to confirm whether the element exists.",
+          "Timestamped logs (browser console, network) showing page‑load completion and element rendering time.",
+          "Locator verification (e.g., running the selector in the browser console or using Watir’s #exists? before the click).",
+          "Environment details (browser version, machine load) to rule out external timing factors."
+        ],
+        "recommended_action": [
+          "Add an explicit wait (e.g., Watir::Wait.until { filter_element.present? }) before the click to see if the failure disappears.",
+          "Validate the selector used for the filter element against the current UI (inspect the page manually or via a debugging session).",
+          "Capture page‑load and network timing during a test run (browser performance logs) to determine if the element appears after a delay.",
+          "Log the HTML of the relevant section when the step fails to confirm element presence/absence.",
+          "If the element is confirmed missing, coordinate with the development team to verify whether the UI changed in version 2.1."
+        ],
+        "investigation_status": "likely_cause_identified",
+        "root_cause_confirmed": false
+      },
+      {
+        "scenario_id": "reports;scn-088",
+        "scenario_name": "Verify report pagination",
+        "predicted_category": "test_data",
+        "likely_cause": "The failure shows the runtime exception “Customer already exists”. The application guide stresses that during investigation, test data and service availability should be verified. This points to a test‑data conflict – the scenario (or a step it calls) is trying to create a customer that is already present in the system.",
+        "confidence": 0.62,
+        "evidence": [
+          {
+            "source": "execution log",
+            "description": "RuntimeError: Customer already exists",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "failure_report"
+          },
+          {
+            "source": "reports.feature",
+            "description": "Feature file line reference: features/reports.feature:273",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "failure_report"
+          },
+          {
+            "source": "APP_A-APPLICATION_GUIDE",
+            "description": "QA considerations excerpt: “During investigation, verify application version, user role, test data and service availability.”",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": 1,
+            "evidence_type": "application_knowledge"
+          }
+        ],
+        "alternative_explanations": [
+          {
+            "explanation": "Synchronization issue – a race condition where two parallel steps attempt to create the same customer, leading to the duplicate‑record error.",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "Environment/state leakage – a previous test run left a customer record that was not cleaned up, causing the current run to hit the duplicate.",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "Mis‑wired step definition – the pagination step may inadvertently invoke a “create‑customer” step (e.g., as a fixture), so the root cause is a step‑definition error rather than the data itself.",
+            "supporting_evidence": []
+          }
+        ],
+        "missing_evidence": [
+          "Full stack trace (to see which step/file raised the exception).",
+          "The snippet of reports.feature around line 273 (to confirm which step is executing).",
+          "The Ruby step‑definition code for the pagination step (to verify whether it creates a customer).",
+          "Test‑data setup details for this scenario (e.g., fixtures, factories).",
+          "Information on whether the test environment is cleaned between runs."
+        ],
+        "recommended_action": [
+          "Inspect the feature file at line 273 and the associated step definition to determine if a customer‑creation operation is performed as part of the pagination test.",
+          "Confirm test‑data isolation – ensure the scenario either creates a unique customer (e.g., using a timestamp or UUID) or deletes any pre‑existing customer before the step runs.",
+          "Add explicit cleanup (or use a fresh test database) to guarantee no leftover customer records from prior runs.",
+          "If the step is unintentionally invoking customer creation, refactor the step so pagination verification does not depend on data‑creation logic.",
+          "Capture a full error log on the next run to verify the exact call stack and pinpoint the offending code."
+        ],
+        "investigation_status": "likely_cause_identified",
+        "root_cause_confirmed": false
+      },
+      {
+        "scenario_id": "search;scn-038",
+        "scenario_name": "Verify search suggestions",
+        "predicted_category": "api_backend",
+        "likely_cause": "The step `click_element` raised a `RuntimeError` with the message “Customer service returned an unsuccessful response”. This suggests that the click action attempted to invoke a backend “Customer service” API and the service responded with an error (e.g., 5xx or validation failure). However, the evidence is limited to the exception text and stack trace; no additional logs or service‑health data are available to confirm that the failure originated from the backend rather than from a UI‑level problem (e.g., element not ready, wrong locator, or wrapper‑level mis‑interpretation).",
+        "confidence": 0.55,
+        "evidence": [
+          {
+            "source": "test_execution_log",
+            "description": "Exception message – RuntimeError: Customer service returned an unsuccessful response (from common_steps.rb:42).",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "failure_report"
+          },
+          {
+            "source": "stack_trace_log",
+            "description": "Stack trace – shows the error propagating from Watir’s click method (watir/elements/element.rb:120).",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "failure_report"
+          },
+          {
+            "source": "known_defects.pdf",
+            "description": "Application knowledge – No documented defect for the Search feature or for “Customer service” failures in version 2.1; only generic QA guidance and unrelated login‑button defects were found.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": 1,
+            "evidence_type": "application_knowledge"
+          },
+          {
+            "source": "historical_feedback_db",
+            "description": "Historical feedback – Human‑reviewed corrections for other scenarios involve synchronization or environment issues, but none directly address a backend API failure for the Search feature.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "historical_feedback"
+          }
+        ],
+        "alternative_explanations": [
+          {
+            "explanation": "Synchronization issue – The element may not have been interactable when the click was attempted; Watir could raise an error that the custom wrapper interprets as a backend failure.",
+            "supporting_evidence": [
+              "Exception message and stack trace indicating a RuntimeError."
+            ]
+          },
+          {
+            "explanation": "Locator problem – The step may have located the wrong element (e.g., a placeholder or disabled button) leading to a click that triggers an unexpected request or no request at all.",
+            "supporting_evidence": [
+              "Exception message and stack trace."
+            ]
+          },
+          {
+            "explanation": "Environment / service outage – The “Customer service” API could be down or mis‑configured in the test environment, causing any request to fail regardless of UI state.",
+            "supporting_evidence": [
+              "Exception message referencing Customer service."
+            ]
+          },
+          {
+            "explanation": "Wrapper mis‑handling – The custom `click_element` step might raise a generic `RuntimeError` for any Watir exception, masking the true underlying cause (e.g., `ElementNotInteractableError`).",
+            "supporting_evidence": [
+              "Exception message and stack trace."
+            ]
+          }
+        ],
+        "missing_evidence": [
+          "Backend service logs (Customer service) for the time of the test run – to see response codes, error messages, or downtime.",
+          "Network trace / HTTP request capture from the test browser – to confirm whether a request was sent on click and what the response was.",
+          "Detailed step definition for `click_element` – to understand how it maps Watir exceptions to the “Customer service” error message.",
+          "Application UI logs or console output – to detect JavaScript errors that might prevent the click from reaching the backend.",
+          "Test data / environment configuration – to verify that the test user has permission to invoke the Customer service and that the correct endpoint URL is configured."
+        ],
+        "recommended_action": [
+          "Collect backend logs for the Customer service API around the test execution timestamp and look for error responses (5xx, validation failures, authentication errors).",
+          "Capture a network trace (e.g., using browser dev‑tools HAR export or a proxy) during a re‑run of the scenario to verify whether the click generates an HTTP request and what the response is.",
+          "Review the `click_element` step implementation to see how it translates Watir exceptions into the “Customer service” RuntimeError; add logging of the original Watir exception if not already present.",
+          "Add an explicit wait (e.g., `element.wait_until(&:present?)` or `element.wait_until(&:enabled?)`) before the click to rule out a timing issue.",
+          "Validate the test environment – ensure the Customer service endpoint is reachable, the test user has required permissions, and any required mock/stub services are correctly configured.",
+          "If after gathering the above evidence the backend error is confirmed, raise a defect against the Customer service API; otherwise, adjust the UI step (locator, wait) as needed."
+        ],
+        "investigation_status": "likely_cause_identified",
+        "root_cause_confirmed": false
+      },
+      {
+        "scenario_id": "orders;scn-048",
+        "scenario_name": "Export order details",
+        "predicted_category": "synchronization",
+        "likely_cause": "The step that clicks the “Export” button raised a Watir::Timeout::Error after the default 30‑second wait, indicating the element was not interactable at click time (e.g., not present, not visible, or disabled). This points to a timing/readiness problem rather than a missing locator.",
+        "confidence": 0.71,
+        "evidence": [
+          {
+            "source": "test execution logs",
+            "description": "Stack trace shows the error originates from watir/elements/element.rb:120 → click (Watir timeout). Error message: “Timeout::Error: Request timed out after 30 seconds”.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "failure_report"
+          },
+          {
+            "source": "APP_A-KNOWN_DEFECTS",
+            "description": "Known defect about intermittent button availability and guidance to check page readiness, server response time, UI animations, and loading spinners. Although the defect references the login button, it demonstrates similar timing issues in this application version.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": 1,
+            "evidence_type": "application_knowledge"
+          }
+        ],
+        "alternative_explanations": [
+          {
+            "explanation": "Locator problem – the selector may point to a different element that never becomes interactable (e.g., a hidden placeholder).",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "Server‑side delay – the page or the export‑modal may load slowly, causing the button to appear after the default timeout.",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "UI overlay / animation – a loading spinner or modal dialog could be covering the button, making it non‑clickable even though it exists in the DOM.",
+            "supporting_evidence": []
+          }
+        ],
+        "missing_evidence": [
+          "Exact locator used for the Export button (CSS/XPath).",
+          "DOM snapshot or screenshot at the moment of failure.",
+          "Browser console logs and network timing (to see if a request is still pending).",
+          "Information on whether the button eventually becomes enabled if the test is allowed to continue longer.",
+          "Any application‑specific logs indicating backend processing time for the export operation."
+        ],
+        "recommended_action": [
+          "Add an explicit wait (e.g., element.wait_until(&:present?).wait_until(&:enabled?)) before the click, or increase the Watir timeout for this step.",
+          "Validate the locator – ensure it uniquely identifies the Export button and that the element is visible in the DOM when the page is fully loaded.",
+          "Capture diagnostics – enable screenshot and HTML dump on failure, and collect console/network logs to confirm whether the button appears later or is blocked by an overlay.",
+          "Check for UI animations – if the Export button appears after a spinner or transition, consider waiting for the spinner to disappear."
+        ],
+        "investigation_status": "likely_cause_identified",
+        "root_cause_confirmed": false
+      },
+      {
+        "scenario_id": "api;scn-098",
+        "scenario_name": "Verify invalid API token",
+        "predicted_category": "test_data",
+        "likely_cause": "The failure is an RSpec expectation mismatch: the test expects the payment status to be `successful` after submitting an invalid API token, but the application returned `pending`. This suggests that the test’s expected value (or the data/setup that drives the expectation) does not align with the current behaviour of the system for an invalid token.",
+        "confidence": 0.55,
+        "evidence": [
+          {
+            "source": "RSpec output",
+            "description": "RSpec::Expectations::ExpectationNotMetError: Expected payment status successful but received pending (features/api.feature:303)",
+            "application": null,
+            "version": null,
+            "page_number": null,
+            "evidence_type": "failure_report"
+          },
+          {
+            "source": "Step execution log",
+            "description": "Step execution log – “click_element succeeded (no NoSuchElement or timeout errors)”",
+            "application": null,
+            "version": null,
+            "page_number": null,
+            "evidence_type": "failure_report"
+          },
+          {
+            "source": "Application knowledge base",
+            "description": "Application knowledge – No known defects or specifications in the knowledge base that directly address API‑token handling or payment‑status logic for this module.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "application_knowledge"
+          },
+          {
+            "source": "Historical human‑reviewed feedback",
+            "description": "Historical feedback – No human‑reviewed cases for this scenario; prior corrections involve login‑button synchronization issues, which are unrelated.",
+            "application": null,
+            "version": null,
+            "page_number": null,
+            "evidence_type": "historical_feedback"
+          }
+        ],
+        "alternative_explanations": [
+          {
+            "explanation": "Application defect – The backend may be returning an incorrect status (`pending`) for an invalid token due to a recent regression.",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "Synchronization / timing issue – The status could be read before the backend has finalized the error handling, resulting in a transient `pending`.",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "Environment / configuration change – A test environment configuration (e.g., mock server, stub data) might have been altered, causing the API to return `pending` instead of an error.",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "Incorrect test fixture – The fixture that supplies the “invalid token” may actually be a valid token, leading the system to process a payment and return `pending`.",
+            "supporting_evidence": []
+          }
+        ],
+        "missing_evidence": [
+          "API contract / specification for the invalid token case – what status or error code is defined as the correct response?",
+          "Test data definition – the exact token value used, and how the payment status is derived (real service call, mock, stub).",
+          "Application logs / API response payload for the failing run – to confirm what the server actually returned.",
+          "Recent code changes in the API‑integration module that could have altered the response handling.",
+          "Environment configuration details (e.g., mock server URLs, feature flags)."
+        ],
+        "recommended_action": [
+          "Review the test expectation – confirm whether `successful` is the correct expected status for an invalid API token according to the current product specification.",
+          "Inspect the test data / fixtures that provide the token and any mocked payment‑status values. Ensure the token used is truly invalid and that the fixture does not unintentionally set the status to `pending`.",
+          "Capture the raw API response (status code, body) during a debug run to see if the backend is returning an error, a `pending` status, or something else.",
+          "Check recent commits / release notes for changes to the API‑integration code that might affect error handling for invalid tokens.",
+          "If the API contract states that an invalid token should result in an error (e.g., `401 Unauthorized` or a specific error status), update the test expectation accordingly.",
+          "If the contract states that `pending` is the correct outcome, adjust the test expectation to `pending`."
+        ],
+        "investigation_status": "likely_cause_identified",
+        "root_cause_confirmed": false
+      },
+      {
+        "scenario_id": "customer;scn-018",
+        "scenario_name": "Delete a customer",
+        "predicted_category": "synchronization",
+        "likely_cause": "The step that clicks the order details (or related delete button) timed‑out waiting for the element to become present/visible, indicating the UI element was not ready within the default Watir timeout.",
+        "confidence": 0.62,
+        "evidence": [
+          {
+            "source": "features/customer.feature",
+            "description": "Watir::Wait::TimeoutError: Timed out waiting for order details\n    from features/customer.feature:63:in `block in run_step'\n    from /synthetic/project/features/step_definitions/common_steps.rb:42:in `block in click_element'",
+            "application": null,
+            "version": null,
+            "page_number": null,
+            "evidence_type": "failure_report"
+          },
+          {
+            "source": "application_guide.pdf",
+            "description": "The Customer Management System guide confirms that the application supports “delete customer” actions, but contains no specific information about the UI element used for deletion or known timing issues.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": 1,
+            "evidence_type": "application_knowledge"
+          },
+          {
+            "source": "historical_feedback",
+            "description": "In two prior cases, human reviewers corrected AI‑predicted locator categories to synchronization for app_a v2.1, showing synchronization errors have been a real cause of failures in this application.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "historical_feedback"
+          }
+        ],
+        "alternative_explanations": [
+          {
+            "explanation": "Possible alternatives include a locator change/typo, page navigation failure, environment/network slowness, or conditional UI rendering that prevents the element from appearing.",
+            "supporting_evidence": []
+          }
+        ],
+        "missing_evidence": [
+          "The exact Watir wait used (e.g., `wait_until_present`, `wait_until_visible`) and its timeout value.",
+          "The locator (CSS/XPath) used for the “order details”/delete element.",
+          "A screenshot or DOM dump from the failure moment to confirm whether the element existed.",
+          "Application or browser console logs that could show JavaScript errors or network delays.",
+          "Information on whether the step preceding the click (e.g., selecting a customer) succeeded."
+        ],
+        "recommended_action": [
+          "Inspect the step definition (`click_element` at `common_steps.rb:42`) to identify the locator and wait method used.",
+          "Validate the locator against the current UI (open the page manually, use browser dev tools). Update it if outdated.",
+          "Add an explicit wait that checks a more reliable condition (e.g., presence of the delete‑confirmation dialog) and consider increasing the timeout modestly (e.g., from 30 s to 60 s) while monitoring for flakiness.",
+          "Capture a screenshot or page source on failure to confirm element presence/absence.",
+          "Review application logs / network trace for the request that loads the customer details to see if server latency could be causing the delay.",
+          "If the element is conditionally rendered, ensure any prerequisite actions (selecting a customer, opening the details pane) are verified before the click."
+        ],
+        "investigation_status": "likely_cause_identified",
+        "root_cause_confirmed": false
+      },
+      {
+        "scenario_id": "customer;scn-023",
+        "scenario_name": "Verify customer status",
+        "predicted_category": "synchronization",
+        "likely_cause": "The test waited for report content that never appeared within the default timeout, leading to a Watir::Wait::TimeoutError.",
+        "confidence": 0.86,
+        "evidence": [
+          {
+            "source": "test run logs",
+            "description": "Watir::Wait::TimeoutError: Timed out waiting for report content\n\tfrom features/customer.feature:78:in `block in run_step'",
+            "application": null,
+            "version": null,
+            "page_number": null,
+            "evidence_type": "failure_report"
+          },
+          {
+            "source": "application knowledge documents (known_defects.pdf, application_guide.pdf)",
+            "description": "No documented defect or guide entry related to report‑content loading or synchronization in the Customer Management module. Known defect concerns an intermittent login‑button availability issue, unrelated to this scenario.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "application_knowledge"
+          }
+        ],
+        "alternative_explanations": [
+          {
+            "explanation": "Locator problem – the selector used for the report element may be incorrect or too generic, causing the wait to never succeed.",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "Navigation failure – the test might not have reached the page that contains the report (e.g., a missing step or a redirect failure).",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "Server‑side delay or error – the backend service that generates the report could be slow or return an error, so the expected content never appears.",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "Environment slowness – the test environment (e.g., CI node, network latency) might be unusually slow, exceeding the default Watir timeout.",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "Test data issue – the customer record used in the scenario may be in a state that prevents the report from being generated (e.g., missing required fields).",
+            "supporting_evidence": []
+          }
+        ],
+        "missing_evidence": [
+          "Exact wait condition used in the step (e.g., `wait_until { element.text.include?('Active') }`).",
+          "The locator (CSS/XPath) for the report element.",
+          "Page‑load state before the wait (was the page fully loaded? any redirects?).",
+          "Network / server logs showing the request for the report and its response time.",
+          "Browser console output for Java‑Script errors that could block rendering.",
+          "Test data details (which customer record is being verified)."
+        ],
+        "recommended_action": [
+          "Collect additional artefacts: capture the step definition code, the locator used, a screenshot or video of the failure, browser console logs, and any network‑request traces (e.g., HAR file).",
+          "Validate the locator manually in a browser session to confirm it matches the report element when the page is loaded correctly.",
+          "Confirm navigation: add a checkpoint (e.g., `expect(page).to have_current_path('/customers/…/status')`) before the wait to ensure the test is on the expected page.",
+          "Measure load time: run the scenario with a higher Watir timeout (e.g., `Watir.default_timeout = 30`) and observe whether the test passes; record the actual time taken for the report to appear.",
+          "Check server performance: query the backend service responsible for generating the report for latency or error patterns during the test run.",
+          "Review test data: verify that the customer record used in the scenario is in a state that should produce the expected report."
+        ],
+        "investigation_status": "likely_cause_identified",
+        "root_cause_confirmed": false
+      },
+      {
+        "scenario_id": "search;scn-033",
+        "scenario_name": "Sort search results",
+        "predicted_category": "api_backend",
+        "likely_cause": "The test raised a Net::HTTPFatalError: 503 Service Unavailable while performing a click that triggers an HTTP request. This suggests the request reached the backend but the service responded with Service Unavailable. Possible underlying reasons include a temporary backend outage, an overloaded service, or the request being sent before the backend was ready (e.g., UI interaction occurring too early).",
+        "confidence": 0.62,
+        "evidence": [
+          {
+            "source": "test logs",
+            "description": "Net::HTTPFatalError: 503 Service Unavailable",
+            "application": null,
+            "version": null,
+            "page_number": null,
+            "evidence_type": "failure_report"
+          },
+          {
+            "source": "known_defects.pdf",
+            "description": "server response time. UI automation may fail when attempting to locate or interact with the button too early.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": 1,
+            "evidence_type": "application_knowledge"
+          }
+        ],
+        "alternative_explanations": [
+          {
+            "explanation": "Synchronization issue – The click may have been issued before the page or the button was fully ready, causing the backend to receive a request it could not process, resulting in 503.",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "Transient network glitch – A brief network interruption could have produced the 503 response even though the service is healthy.",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "Environment problem – Test environment resources (e.g., load balancer, proxy) might have been temporarily unavailable.",
+            "supporting_evidence": []
+          },
+          {
+            "explanation": "Incorrect endpoint – The test could be hitting a wrong or deprecated API endpoint that now returns 503.",
+            "supporting_evidence": []
+          }
+        ],
+        "missing_evidence": [
+          "Server‑side logs for the time of the request (to confirm whether the backend was up, overloaded, or returned 503 for another reason).",
+          "Network trace / HTTP request details (URL, headers, payload).",
+          "Test step timestamps and any explicit wait/retry logic around the click.",
+          "Results of other scenarios executed in the same run (do they also see 503?).",
+          "Browser console output at the moment of the click (possible JavaScript errors)."
+        ],
+        "recommended_action": [
+          "Collect backend logs for the exact timestamp of the failure and verify the health of the API that the “Sort” button calls.",
+          "Check the test execution timeline – confirm that the page and the “Sort” button were fully loaded before the click (e.g., add explicit wait for element visibility or readiness).",
+          "Run a manual API call (e.g., via curl or Postman) to the same endpoint to see if it returns 503 outside of the UI test.",
+          "Review environment health (load balancer, network, recent deployments) around the test execution time.",
+          "If the backend is healthy, consider adding a retry or a short wait before the click to mitigate possible race conditions."
+        ],
+        "investigation_status": "likely_cause_identified",
+        "root_cause_confirmed": false
+      },
+      {
+        "scenario_id": "orders;scn-043",
+        "scenario_name": "Cancel an order",
+        "predicted_category": "api_backend",
+        "likely_cause": "The test raised a Net::ReadTimeout while the step that clicks the Cancel button attempted to call the order service. This points to a failure of the backend API to respond within the expected time‑frame, though other factors such as network connectivity, environment configuration, or UI‑synchronisation could also be involved.",
+        "confidence": 0.68,
+        "evidence": [
+          {
+            "source": "test execution logs",
+            "description": "Net::ReadTimeout: Read timeout while calling order service",
+            "application": null,
+            "version": null,
+            "page_number": null,
+            "evidence_type": "failure_report"
+          },
+          {
+            "source": "knowledge base",
+            "description": "No application-specific knowledge about the order service was found in the knowledge base.",
+            "application": "app_a",
+            "version": "2.1",
+            "page_number": null,
+            "evidence_type": "application_knowledge"
+          },
+          {
+            "source": "human feedback database",
+            "description": "No historical human-reviewed feedback exists for this scenario.",
+            "application": null,
+            "version": null,
+            "page_number": null,
+            "evidence_type": "historical_feedback"
+          }
+        ],
+        "alternative_explanations": [
+          {
+            "explanation": "Possible causes include UI synchronisation issue, network/environment problem, service degradation or recent deployment, and test‑framework timeout settings.",
+            "supporting_evidence": []
+          }
+        ],
+        "missing_evidence": [
+          "Order‑service logs (request receipt, processing time, errors).",
+          "Network trace or ping/trace‑route results between the test runner and the service endpoint at the time of failure.",
+          "Health‑check status of the order service (CPU, memory, response‑time metrics).",
+          "Results of other order‑related scenarios run in the same execution (to see if the problem is isolated).",
+          "Configuration of the test‑framework timeout values for API calls."
+        ],
+        "recommended_action": [
+          "Collect backend logs for the time window of the failure and look for missing requests or long processing times.",
+          "Verify network connectivity from the test runner to the order‑service endpoint (e.g., ping, traceroute, firewall rules).",
+          "Check service health dashboards for latency spikes, errors, or recent deployments that could affect response time.",
+          "Review test‑framework timeout settings and consider increasing them temporarily to see if the test passes.",
+          "Run a focused sanity check of the Cancel UI flow with explicit waits for the button to become clickable, then manually trigger the API call (e.g., via a curl request) to isolate UI vs. backend factors.",
+          "Document findings and, if the backend is at fault, open a defect ticket with the service team; if UI synchronisation is the cause, add appropriate waits or retry logic."
+        ],
+        "investigation_status": "likely_cause_identified",
+        "root_cause_confirmed": false
+      }
+    ],
+    "likely_cause_identified_count": 15,
+    "root_cause_confirmed_count": 0
+  },
+  "errors": [
+    {
+      "scenario_id": "profile;scn-068",
+      "friendly_message": "The AI service rate limit was reached. This scenario can be retried later.",
+      "technical_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv29390zf17vbjsr5e8k77r9` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198190, Requested 3735. Please try again in 13m51.6s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "scenario_id": "profile;scn-073",
+      "friendly_message": "The AI service rate limit was reached. This scenario can be retried later.",
+      "technical_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv29390zf17vbjsr5e8k77r9` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198150, Requested 3379. Please try again in 11m0.528s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "scenario_id": "profile;scn-078",
+      "friendly_message": "The AI service rate limit was reached. This scenario can be retried later.",
+      "technical_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv29390zf17vbjsr5e8k77r9` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198110, Requested 3230. Please try again in 9m38.88s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "scenario_id": "reports;scn-083",
+      "friendly_message": "The AI service rate limit was reached. This scenario can be retried later.",
+      "technical_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv29390zf17vbjsr5e8k77r9` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198070, Requested 3623. Please try again in 12m11.376s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "scenario_id": "api;scn-093",
+      "friendly_message": "The AI service rate limit was reached. This scenario can be retried later.",
+      "technical_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv29390zf17vbjsr5e8k77r9` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198030, Requested 3601. Please try again in 11m44.592s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    }
+  ]
+}

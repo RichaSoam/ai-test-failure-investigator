@@ -1,0 +1,552 @@
+{
+  "summary": {
+    "total_recommendations": 20,
+    "safe_to_request_approval": 0,
+    "blocked": 0,
+    "not_applicable": 20,
+    "pending_human_decisions": 20,
+    "executed_retries": 0
+  },
+  "review_items": [
+    {
+      "scenario_id": "login;scn-003",
+      "scenario_name": "Login with blank username",
+      "predicted_category": "locator",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "retry_eligibility": "not_eligible",
+      "safety": {
+        "scenario_id": "login;scn-003",
+        "recovery_action": "manual_investigation",
+        "safety_status": "not_applicable",
+        "allowed_for_approval": false,
+        "checks_passed": [],
+        "blocking_reasons": [
+          "This recommendation is not a retry action."
+        ]
+      },
+      "human_approval": {
+        "status": "pending",
+        "reviewer": null,
+        "reason": null
+      },
+      "execution": {
+        "executed": false,
+        "retry_count": 0
+      }
+    },
+    {
+      "scenario_id": "login;scn-008",
+      "scenario_name": "Logout successfully",
+      "predicted_category": "locator",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "retry_eligibility": "not_eligible",
+      "safety": {
+        "scenario_id": "login;scn-008",
+        "recovery_action": "manual_investigation",
+        "safety_status": "not_applicable",
+        "allowed_for_approval": false,
+        "checks_passed": [],
+        "blocking_reasons": [
+          "This recommendation is not a retry action."
+        ]
+      },
+      "human_approval": {
+        "status": "pending",
+        "reviewer": null,
+        "reason": null
+      },
+      "execution": {
+        "executed": false,
+        "retry_count": 0
+      }
+    },
+    {
+      "scenario_id": "login;scn-013",
+      "scenario_name": "Login with inactive account",
+      "predicted_category": "synchronization",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "retry_eligibility": "not_eligible",
+      "safety": {
+        "scenario_id": "login;scn-013",
+        "recovery_action": "manual_investigation",
+        "safety_status": "not_applicable",
+        "allowed_for_approval": false,
+        "checks_passed": [],
+        "blocking_reasons": [
+          "This recommendation is not a retry action."
+        ]
+      },
+      "human_approval": {
+        "status": "pending",
+        "reviewer": null,
+        "reason": null
+      },
+      "execution": {
+        "executed": false,
+        "retry_count": 0
+      }
+    },
+    {
+      "scenario_id": "search;scn-028",
+      "scenario_name": "Search product by ID",
+      "predicted_category": "synchronization",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "retry_eligibility": "not_eligible",
+      "safety": {
+        "scenario_id": "search;scn-028",
+        "recovery_action": "manual_investigation",
+        "safety_status": "not_applicable",
+        "allowed_for_approval": false,
+        "checks_passed": [],
+        "blocking_reasons": [
+          "This recommendation is not a retry action."
+        ]
+      },
+      "human_approval": {
+        "status": "pending",
+        "reviewer": null,
+        "reason": null
+      },
+      "execution": {
+        "executed": false,
+        "retry_count": 0
+      }
+    },
+    {
+      "scenario_id": "payments;scn-053",
+      "scenario_name": "Make a successful payment",
+      "predicted_category": "locator",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "retry_eligibility": "not_eligible",
+      "safety": {
+        "scenario_id": "payments;scn-053",
+        "recovery_action": "manual_investigation",
+        "safety_status": "not_applicable",
+        "allowed_for_approval": false,
+        "checks_passed": [],
+        "blocking_reasons": [
+          "This recommendation is not a retry action."
+        ]
+      },
+      "human_approval": {
+        "status": "pending",
+        "reviewer": null,
+        "reason": null
+      },
+      "execution": {
+        "executed": false,
+        "retry_count": 0
+      }
+    },
+    {
+      "scenario_id": "payments;scn-058",
+      "scenario_name": "Verify payment receipt",
+      "predicted_category": "locator",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "retry_eligibility": "not_eligible",
+      "safety": {
+        "scenario_id": "payments;scn-058",
+        "recovery_action": "manual_investigation",
+        "safety_status": "not_applicable",
+        "allowed_for_approval": false,
+        "checks_passed": [],
+        "blocking_reasons": [
+          "This recommendation is not a retry action."
+        ]
+      },
+      "human_approval": {
+        "status": "pending",
+        "reviewer": null,
+        "reason": null
+      },
+      "execution": {
+        "executed": false,
+        "retry_count": 0
+      }
+    },
+    {
+      "scenario_id": "payments;scn-063",
+      "scenario_name": "Verify payment amount",
+      "predicted_category": "locator",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "retry_eligibility": "not_eligible",
+      "safety": {
+        "scenario_id": "payments;scn-063",
+        "recovery_action": "manual_investigation",
+        "safety_status": "not_applicable",
+        "allowed_for_approval": false,
+        "checks_passed": [],
+        "blocking_reasons": [
+          "This recommendation is not a retry action."
+        ]
+      },
+      "human_approval": {
+        "status": "pending",
+        "reviewer": null,
+        "reason": null
+      },
+      "execution": {
+        "executed": false,
+        "retry_count": 0
+      }
+    },
+    {
+      "scenario_id": "reports;scn-088",
+      "scenario_name": "Verify report pagination",
+      "predicted_category": "test_data",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "retry_eligibility": "not_eligible",
+      "safety": {
+        "scenario_id": "reports;scn-088",
+        "recovery_action": "manual_investigation",
+        "safety_status": "not_applicable",
+        "allowed_for_approval": false,
+        "checks_passed": [],
+        "blocking_reasons": [
+          "This recommendation is not a retry action."
+        ]
+      },
+      "human_approval": {
+        "status": "pending",
+        "reviewer": null,
+        "reason": null
+      },
+      "execution": {
+        "executed": false,
+        "retry_count": 0
+      }
+    },
+    {
+      "scenario_id": "search;scn-038",
+      "scenario_name": "Verify search suggestions",
+      "predicted_category": "api_backend",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "retry_eligibility": "not_eligible",
+      "safety": {
+        "scenario_id": "search;scn-038",
+        "recovery_action": "manual_investigation",
+        "safety_status": "not_applicable",
+        "allowed_for_approval": false,
+        "checks_passed": [],
+        "blocking_reasons": [
+          "This recommendation is not a retry action."
+        ]
+      },
+      "human_approval": {
+        "status": "pending",
+        "reviewer": null,
+        "reason": null
+      },
+      "execution": {
+        "executed": false,
+        "retry_count": 0
+      }
+    },
+    {
+      "scenario_id": "orders;scn-048",
+      "scenario_name": "Export order details",
+      "predicted_category": "synchronization",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "retry_eligibility": "not_eligible",
+      "safety": {
+        "scenario_id": "orders;scn-048",
+        "recovery_action": "manual_investigation",
+        "safety_status": "not_applicable",
+        "allowed_for_approval": false,
+        "checks_passed": [],
+        "blocking_reasons": [
+          "This recommendation is not a retry action."
+        ]
+      },
+      "human_approval": {
+        "status": "pending",
+        "reviewer": null,
+        "reason": null
+      },
+      "execution": {
+        "executed": false,
+        "retry_count": 0
+      }
+    },
+    {
+      "scenario_id": "api;scn-098",
+      "scenario_name": "Verify invalid API token",
+      "predicted_category": "test_data",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "retry_eligibility": "not_eligible",
+      "safety": {
+        "scenario_id": "api;scn-098",
+        "recovery_action": "manual_investigation",
+        "safety_status": "not_applicable",
+        "allowed_for_approval": false,
+        "checks_passed": [],
+        "blocking_reasons": [
+          "This recommendation is not a retry action."
+        ]
+      },
+      "human_approval": {
+        "status": "pending",
+        "reviewer": null,
+        "reason": null
+      },
+      "execution": {
+        "executed": false,
+        "retry_count": 0
+      }
+    },
+    {
+      "scenario_id": "customer;scn-018",
+      "scenario_name": "Delete a customer",
+      "predicted_category": "synchronization",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "retry_eligibility": "not_eligible",
+      "safety": {
+        "scenario_id": "customer;scn-018",
+        "recovery_action": "manual_investigation",
+        "safety_status": "not_applicable",
+        "allowed_for_approval": false,
+        "checks_passed": [],
+        "blocking_reasons": [
+          "This recommendation is not a retry action."
+        ]
+      },
+      "human_approval": {
+        "status": "pending",
+        "reviewer": null,
+        "reason": null
+      },
+      "execution": {
+        "executed": false,
+        "retry_count": 0
+      }
+    },
+    {
+      "scenario_id": "customer;scn-023",
+      "scenario_name": "Verify customer status",
+      "predicted_category": "synchronization",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "retry_eligibility": "not_eligible",
+      "safety": {
+        "scenario_id": "customer;scn-023",
+        "recovery_action": "manual_investigation",
+        "safety_status": "not_applicable",
+        "allowed_for_approval": false,
+        "checks_passed": [],
+        "blocking_reasons": [
+          "This recommendation is not a retry action."
+        ]
+      },
+      "human_approval": {
+        "status": "pending",
+        "reviewer": null,
+        "reason": null
+      },
+      "execution": {
+        "executed": false,
+        "retry_count": 0
+      }
+    },
+    {
+      "scenario_id": "search;scn-033",
+      "scenario_name": "Sort search results",
+      "predicted_category": "api_backend",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "retry_eligibility": "not_eligible",
+      "safety": {
+        "scenario_id": "search;scn-033",
+        "recovery_action": "manual_investigation",
+        "safety_status": "not_applicable",
+        "allowed_for_approval": false,
+        "checks_passed": [],
+        "blocking_reasons": [
+          "This recommendation is not a retry action."
+        ]
+      },
+      "human_approval": {
+        "status": "pending",
+        "reviewer": null,
+        "reason": null
+      },
+      "execution": {
+        "executed": false,
+        "retry_count": 0
+      }
+    },
+    {
+      "scenario_id": "orders;scn-043",
+      "scenario_name": "Cancel an order",
+      "predicted_category": "api_backend",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "retry_eligibility": "not_eligible",
+      "safety": {
+        "scenario_id": "orders;scn-043",
+        "recovery_action": "manual_investigation",
+        "safety_status": "not_applicable",
+        "allowed_for_approval": false,
+        "checks_passed": [],
+        "blocking_reasons": [
+          "This recommendation is not a retry action."
+        ]
+      },
+      "human_approval": {
+        "status": "pending",
+        "reviewer": null,
+        "reason": null
+      },
+      "execution": {
+        "executed": false,
+        "retry_count": 0
+      }
+    },
+    {
+      "scenario_id": "profile;scn-068",
+      "scenario_name": "Update email address",
+      "predicted_category": "environment",
+      "recovery_action": "check_environment",
+      "reason": "The failure may be caused by an environment or browser-driver problem. Verify environment health before considering a retry.",
+      "retry_eligibility": "conditional",
+      "safety": {
+        "scenario_id": "profile;scn-068",
+        "recovery_action": "check_environment",
+        "safety_status": "not_applicable",
+        "allowed_for_approval": false,
+        "checks_passed": [],
+        "blocking_reasons": [
+          "This recommendation is not a retry action."
+        ]
+      },
+      "human_approval": {
+        "status": "pending",
+        "reviewer": null,
+        "reason": null
+      },
+      "execution": {
+        "executed": false,
+        "retry_count": 0
+      }
+    },
+    {
+      "scenario_id": "profile;scn-073",
+      "scenario_name": "View user preferences",
+      "predicted_category": "environment",
+      "recovery_action": "check_environment",
+      "reason": "The failure may be caused by an environment or browser-driver problem. Verify environment health before considering a retry.",
+      "retry_eligibility": "conditional",
+      "safety": {
+        "scenario_id": "profile;scn-073",
+        "recovery_action": "check_environment",
+        "safety_status": "not_applicable",
+        "allowed_for_approval": false,
+        "checks_passed": [],
+        "blocking_reasons": [
+          "This recommendation is not a retry action."
+        ]
+      },
+      "human_approval": {
+        "status": "pending",
+        "reviewer": null,
+        "reason": null
+      },
+      "execution": {
+        "executed": false,
+        "retry_count": 0
+      }
+    },
+    {
+      "scenario_id": "profile;scn-078",
+      "scenario_name": "Verify profile audit history",
+      "predicted_category": "api_backend",
+      "recovery_action": "check_service_health",
+      "reason": "The failure involves an API or backend operation. Check service health and response details before retrying.",
+      "retry_eligibility": "conditional",
+      "safety": {
+        "scenario_id": "profile;scn-078",
+        "recovery_action": "check_service_health",
+        "safety_status": "not_applicable",
+        "allowed_for_approval": false,
+        "checks_passed": [],
+        "blocking_reasons": [
+          "This recommendation is not a retry action."
+        ]
+      },
+      "human_approval": {
+        "status": "pending",
+        "reviewer": null,
+        "reason": null
+      },
+      "execution": {
+        "executed": false,
+        "retry_count": 0
+      }
+    },
+    {
+      "scenario_id": "reports;scn-083",
+      "scenario_name": "Filter report by date",
+      "predicted_category": "test_data",
+      "recovery_action": "investigate_test_data",
+      "reason": "Investigate test data validity, uniqueness and cleanup before executing the scenario again.",
+      "retry_eligibility": "not_eligible",
+      "safety": {
+        "scenario_id": "reports;scn-083",
+        "recovery_action": "investigate_test_data",
+        "safety_status": "not_applicable",
+        "allowed_for_approval": false,
+        "checks_passed": [],
+        "blocking_reasons": [
+          "This recommendation is not a retry action."
+        ]
+      },
+      "human_approval": {
+        "status": "pending",
+        "reviewer": null,
+        "reason": null
+      },
+      "execution": {
+        "executed": false,
+        "retry_count": 0
+      }
+    },
+    {
+      "scenario_id": "api;scn-093",
+      "scenario_name": "Create customer through API",
+      "predicted_category": "application_defect",
+      "recovery_action": "investigate_application_defect",
+      "reason": "The failure may indicate an application defect. Investigate expected versus actual application behaviour.",
+      "retry_eligibility": "not_eligible",
+      "safety": {
+        "scenario_id": "api;scn-093",
+        "recovery_action": "investigate_application_defect",
+        "safety_status": "not_applicable",
+        "allowed_for_approval": false,
+        "checks_passed": [],
+        "blocking_reasons": [
+          "This recommendation is not a retry action."
+        ]
+      },
+      "human_approval": {
+        "status": "pending",
+        "reviewer": null,
+        "reason": null
+      },
+      "execution": {
+        "executed": false,
+        "retry_count": 0
+      }
+    }
+  ]
+}

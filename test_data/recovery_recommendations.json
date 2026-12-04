@@ -1,0 +1,432 @@
+{
+  "execution_id": "EXEC-001",
+  "application": "app_a",
+  "application_version": "2.1",
+  "total_recommendations": 20,
+  "recommendations": [
+    {
+      "scenario_id": "login;scn-003",
+      "scenario_name": "Login with blank username",
+      "predicted_category": "locator",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "preconditions": [
+        "Timestamped browser console/network logs showing when the Login button appears.",
+        "Screenshot or DOM snapshot taken at the moment of failure.",
+        "Confirmation of the exact locator used in common_steps.rb:42.",
+        "Information on whether the Login button is disabled when the username is blank (specification or UI behavior)."
+      ],
+      "retry_eligibility": "not_eligible",
+      "max_retries": 1,
+      "approval_status": "pending",
+      "approval_reason": null,
+      "approved_by": null,
+      "investigation_status": "insufficient_evidence",
+      "root_cause_confirmed": false
+    },
+    {
+      "scenario_id": "login;scn-008",
+      "scenario_name": "Logout successfully",
+      "predicted_category": "locator",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "preconditions": [
+        "Exact locator used for the button (CSS/XPath, text, id).",
+        "Screenshot or DOM snapshot at the moment of failure.",
+        "Page\u2011load timing data (timestamps, network timings).",
+        "Browser console logs for possible JavaScript errors.",
+        "Confirmation of the page/state the test is on when the step runs."
+      ],
+      "retry_eligibility": "not_eligible",
+      "max_retries": 1,
+      "approval_status": "pending",
+      "approval_reason": null,
+      "approved_by": null,
+      "investigation_status": "insufficient_evidence",
+      "root_cause_confirmed": false
+    },
+    {
+      "scenario_id": "login;scn-013",
+      "scenario_name": "Login with inactive account",
+      "predicted_category": "synchronization",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "preconditions": [
+        "A screenshot or DOM snapshot taken at the moment of failure to confirm whether the Login button was present, visible, and enabled.",
+        "Browser console logs or network\u2011request timings to verify server response time for the inactive\u2011account login request.",
+        "The exact locator string used in click_element for this step (to rule out a mismatch).",
+        "Information on the configured Watir timeout value and whether it was overridden for this step."
+      ],
+      "retry_eligibility": "not_eligible",
+      "max_retries": 1,
+      "approval_status": "pending",
+      "approval_reason": null,
+      "approved_by": null,
+      "investigation_status": "insufficient_evidence",
+      "root_cause_confirmed": false
+    },
+    {
+      "scenario_id": "search;scn-028",
+      "scenario_name": "Search product by ID",
+      "predicted_category": "synchronization",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "preconditions": [
+        "Screenshot or DOM snapshot at the moment of timeout.",
+        "Browser console logs (JavaScript errors, network failures).",
+        "Network trace showing response time for the request that should render the profile content.",
+        "Verification that the locator used for \u201cprofile content\u201d matches the current DOM (e.g., via a quick manual inspection or a locator\u2011validation script).",
+        "Information about the test data (product ID) and whether it is guaranteed to exist in the test environment."
+      ],
+      "retry_eligibility": "not_eligible",
+      "max_retries": 1,
+      "approval_status": "pending",
+      "approval_reason": null,
+      "approved_by": null,
+      "investigation_status": "insufficient_evidence",
+      "root_cause_confirmed": false
+    },
+    {
+      "scenario_id": "payments;scn-053",
+      "scenario_name": "Make a successful payment",
+      "predicted_category": "locator",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "preconditions": [
+        "Page\u2011load timestamps (when the step started vs. when the page finished loading).",
+        "Browser console logs for JavaScript errors that might prevent the element from being rendered.",
+        "Network logs (XHR / fetch timings) to confirm whether the server responded in time.",
+        "Screenshot / DOM snapshot taken at the moment of failure to see whether the element exists.",
+        "Locator definition (the exact selector used) to compare against the current UI markup."
+      ],
+      "retry_eligibility": "not_eligible",
+      "max_retries": 1,
+      "approval_status": "pending",
+      "approval_reason": null,
+      "approved_by": null,
+      "investigation_status": "insufficient_evidence",
+      "root_cause_confirmed": false
+    },
+    {
+      "scenario_id": "payments;scn-058",
+      "scenario_name": "Verify payment receipt",
+      "predicted_category": "locator",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "preconditions": [
+        "The exact locator string used in the step definition.",
+        "A screenshot or DOM snapshot taken at the moment of failure.",
+        "Page\u2011load timing logs or network\u2011request timings for the Payments page.",
+        "Console logs that could reveal JavaScript errors preventing the element from rendering.",
+        "Information on whether the element appears only after an asynchronous request (e.g., AJAX call)."
+      ],
+      "retry_eligibility": "not_eligible",
+      "max_retries": 1,
+      "approval_status": "pending",
+      "approval_reason": null,
+      "approved_by": null,
+      "investigation_status": "insufficient_evidence",
+      "root_cause_confirmed": false
+    },
+    {
+      "scenario_id": "payments;scn-063",
+      "scenario_name": "Verify payment amount",
+      "predicted_category": "locator",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "preconditions": [
+        "DOM snapshot at the moment of failure to confirm whether the element exists.",
+        "Timestamped logs (browser console, network) showing page\u2011load completion and element rendering time.",
+        "Locator verification (e.g., running the selector in the browser console or using Watir\u2019s #exists? before the click).",
+        "Environment details (browser version, machine load) to rule out external timing factors."
+      ],
+      "retry_eligibility": "not_eligible",
+      "max_retries": 1,
+      "approval_status": "pending",
+      "approval_reason": null,
+      "approved_by": null,
+      "investigation_status": "insufficient_evidence",
+      "root_cause_confirmed": false
+    },
+    {
+      "scenario_id": "reports;scn-088",
+      "scenario_name": "Verify report pagination",
+      "predicted_category": "test_data",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "preconditions": [
+        "Full stack trace (to see which step/file raised the exception).",
+        "The snippet of reports.feature around line\u202f273 (to confirm which step is executing).",
+        "The Ruby step\u2011definition code for the pagination step (to verify whether it creates a customer).",
+        "Test\u2011data setup details for this scenario (e.g., fixtures, factories).",
+        "Information on whether the test environment is cleaned between runs."
+      ],
+      "retry_eligibility": "not_eligible",
+      "max_retries": 1,
+      "approval_status": "pending",
+      "approval_reason": null,
+      "approved_by": null,
+      "investigation_status": "insufficient_evidence",
+      "root_cause_confirmed": false
+    },
+    {
+      "scenario_id": "search;scn-038",
+      "scenario_name": "Verify search suggestions",
+      "predicted_category": "api_backend",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "preconditions": [
+        "Backend service logs (Customer service) for the time of the test run \u2013 to see response codes, error messages, or downtime.",
+        "Network trace / HTTP request capture from the test browser \u2013 to confirm whether a request was sent on click and what the response was.",
+        "Detailed step definition for `click_element` \u2013 to understand how it maps Watir exceptions to the \u201cCustomer service\u201d error message.",
+        "Application UI logs or console output \u2013 to detect JavaScript errors that might prevent the click from reaching the backend.",
+        "Test data / environment configuration \u2013 to verify that the test user has permission to invoke the Customer service and that the correct endpoint URL is configured."
+      ],
+      "retry_eligibility": "not_eligible",
+      "max_retries": 1,
+      "approval_status": "pending",
+      "approval_reason": null,
+      "approved_by": null,
+      "investigation_status": "insufficient_evidence",
+      "root_cause_confirmed": false
+    },
+    {
+      "scenario_id": "orders;scn-048",
+      "scenario_name": "Export order details",
+      "predicted_category": "synchronization",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "preconditions": [
+        "Exact locator used for the Export button (CSS/XPath).",
+        "DOM snapshot or screenshot at the moment of failure.",
+        "Browser console logs and network timing (to see if a request is still pending).",
+        "Information on whether the button eventually becomes enabled if the test is allowed to continue longer.",
+        "Any application\u2011specific logs indicating backend processing time for the export operation."
+      ],
+      "retry_eligibility": "not_eligible",
+      "max_retries": 1,
+      "approval_status": "pending",
+      "approval_reason": null,
+      "approved_by": null,
+      "investigation_status": "insufficient_evidence",
+      "root_cause_confirmed": false
+    },
+    {
+      "scenario_id": "api;scn-098",
+      "scenario_name": "Verify invalid API token",
+      "predicted_category": "test_data",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "preconditions": [
+        "API contract / specification for the invalid token case \u2013 what status or error code is defined as the correct response?",
+        "Test data definition \u2013 the exact token value used, and how the payment status is derived (real service call, mock, stub).",
+        "Application logs / API response payload for the failing run \u2013 to confirm what the server actually returned.",
+        "Recent code changes in the API\u2011integration module that could have altered the response handling.",
+        "Environment configuration details (e.g., mock server URLs, feature flags)."
+      ],
+      "retry_eligibility": "not_eligible",
+      "max_retries": 1,
+      "approval_status": "pending",
+      "approval_reason": null,
+      "approved_by": null,
+      "investigation_status": "insufficient_evidence",
+      "root_cause_confirmed": false
+    },
+    {
+      "scenario_id": "customer;scn-018",
+      "scenario_name": "Delete a customer",
+      "predicted_category": "synchronization",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "preconditions": [
+        "The exact Watir wait used (e.g., `wait_until_present`, `wait_until_visible`) and its timeout value.",
+        "The locator (CSS/XPath) used for the \u201corder details\u201d/delete element.",
+        "A screenshot or DOM dump from the failure moment to confirm whether the element existed.",
+        "Application or browser console logs that could show JavaScript errors or network delays.",
+        "Information on whether the step preceding the click (e.g., selecting a customer) succeeded."
+      ],
+      "retry_eligibility": "not_eligible",
+      "max_retries": 1,
+      "approval_status": "pending",
+      "approval_reason": null,
+      "approved_by": null,
+      "investigation_status": "insufficient_evidence",
+      "root_cause_confirmed": false
+    },
+    {
+      "scenario_id": "customer;scn-023",
+      "scenario_name": "Verify customer status",
+      "predicted_category": "synchronization",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "preconditions": [
+        "Exact wait condition used in the step (e.g., `wait_until { element.text.include?('Active') }`).",
+        "The locator (CSS/XPath) for the report element.",
+        "Page\u2011load state before the wait (was the page fully loaded? any redirects?).",
+        "Network / server logs showing the request for the report and its response time.",
+        "Browser console output for Java\u2011Script errors that could block rendering.",
+        "Test data details (which customer record is being verified)."
+      ],
+      "retry_eligibility": "not_eligible",
+      "max_retries": 1,
+      "approval_status": "pending",
+      "approval_reason": null,
+      "approved_by": null,
+      "investigation_status": "insufficient_evidence",
+      "root_cause_confirmed": false
+    },
+    {
+      "scenario_id": "search;scn-033",
+      "scenario_name": "Sort search results",
+      "predicted_category": "api_backend",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "preconditions": [
+        "Server\u2011side logs for the time of the request (to confirm whether the backend was up, overloaded, or returned 503 for another reason).",
+        "Network trace / HTTP request details (URL, headers, payload).",
+        "Test step timestamps and any explicit wait/retry logic around the click.",
+        "Results of other scenarios executed in the same run (do they also see 503?).",
+        "Browser console output at the moment of the click (possible JavaScript errors)."
+      ],
+      "retry_eligibility": "not_eligible",
+      "max_retries": 1,
+      "approval_status": "pending",
+      "approval_reason": null,
+      "approved_by": null,
+      "investigation_status": "insufficient_evidence",
+      "root_cause_confirmed": false
+    },
+    {
+      "scenario_id": "orders;scn-043",
+      "scenario_name": "Cancel an order",
+      "predicted_category": "api_backend",
+      "recovery_action": "manual_investigation",
+      "reason": "Insufficient evidence is available to justify a safe retry. Collect the missing evidence before considering recovery.",
+      "preconditions": [
+        "Order\u2011service logs (request receipt, processing time, errors).",
+        "Network trace or ping/trace\u2011route results between the test runner and the service endpoint at the time of failure.",
+        "Health\u2011check status of the order service (CPU, memory, response\u2011time metrics).",
+        "Results of other order\u2011related scenarios run in the same execution (to see if the problem is isolated).",
+        "Configuration of the test\u2011framework timeout values for API calls."
+      ],
+      "retry_eligibility": "not_eligible",
+      "max_retries": 1,
+      "approval_status": "pending",
+      "approval_reason": null,
+      "approved_by": null,
+      "investigation_status": "insufficient_evidence",
+      "root_cause_confirmed": false
+    },
+    {
+      "scenario_id": "profile;scn-068",
+      "scenario_name": "Update email address",
+      "predicted_category": "environment",
+      "recovery_action": "check_environment",
+      "reason": "The failure may be caused by an environment or browser-driver problem. Verify environment health before considering a retry.",
+      "preconditions": [
+        "Driver logs (e.g., ChromeDriver/GeckoDriver logs) around the failure timestamp.",
+        "System resource usage (CPU, memory, disk I/O) at the time of failure.",
+        "CI or infrastructure logs that might show a process kill or timeout.",
+        "Confirmation that the same failure is reproducible locally with the same driver/browser versions.",
+        "Check browser and WebDriver availability.",
+        "Check test VM and host resource health."
+      ],
+      "retry_eligibility": "conditional",
+      "max_retries": 1,
+      "approval_status": "pending",
+      "approval_reason": null,
+      "approved_by": null,
+      "investigation_status": "likely_cause_identified",
+      "root_cause_confirmed": false
+    },
+    {
+      "scenario_id": "profile;scn-073",
+      "scenario_name": "View user preferences",
+      "predicted_category": "environment",
+      "recovery_action": "check_environment",
+      "reason": "The failure may be caused by an environment or browser-driver problem. Verify environment health before considering a retry.",
+      "preconditions": [
+        "WebDriver (e.g., ChromeDriver, GeckoDriver) logs around the failure timestamp",
+        "Host or container resource metrics (CPU, memory, disk I/O) during the test run",
+        "Network connectivity logs between the test runner and the browser",
+        "Browser console output for fatal errors that may have caused the browser to exit",
+        "Check browser and WebDriver availability.",
+        "Check test VM and host resource health."
+      ],
+      "retry_eligibility": "conditional",
+      "max_retries": 1,
+      "approval_status": "pending",
+      "approval_reason": null,
+      "approved_by": null,
+      "investigation_status": "likely_cause_identified",
+      "root_cause_confirmed": false
+    },
+    {
+      "scenario_id": "profile;scn-078",
+      "scenario_name": "Verify profile audit history",
+      "predicted_category": "api_backend",
+      "recovery_action": "check_service_health",
+      "reason": "The failure involves an API or backend operation. Check service health and response details before retrying.",
+      "preconditions": [
+        "Oracle listener logs",
+        "Network/firewall logs for the DB host",
+        "Application connection pool configuration",
+        "Database credentials verification",
+        "Check service health and availability.",
+        "Inspect response status and error details."
+      ],
+      "retry_eligibility": "conditional",
+      "max_retries": 1,
+      "approval_status": "pending",
+      "approval_reason": null,
+      "approved_by": null,
+      "investigation_status": "likely_cause_identified",
+      "root_cause_confirmed": false
+    },
+    {
+      "scenario_id": "reports;scn-083",
+      "scenario_name": "Filter report by date",
+      "predicted_category": "test_data",
+      "recovery_action": "investigate_test_data",
+      "reason": "Investigate test data validity, uniqueness and cleanup before executing the scenario again.",
+      "preconditions": [
+        "Test Data Setup \u2013 Does the scenario or a hook create a customer and what email value is used?",
+        "Database State \u2013 Was the database cleaned or reset before this scenario?",
+        "Execution Context \u2013 Are there concurrent tests that might have inserted the same email?",
+        "Feature File Context \u2013 The step at line\u202f258 may involve customer creation; its intent is unclear.",
+        "Check whether test data already exists.",
+        "Verify cleanup and test isolation."
+      ],
+      "retry_eligibility": "not_eligible",
+      "max_retries": 1,
+      "approval_status": "pending",
+      "approval_reason": null,
+      "approved_by": null,
+      "investigation_status": "likely_cause_identified",
+      "root_cause_confirmed": false
+    },
+    {
+      "scenario_id": "api;scn-093",
+      "scenario_name": "Create customer through API",
+      "predicted_category": "application_defect",
+      "recovery_action": "investigate_application_defect",
+      "reason": "The failure may indicate an application defect. Investigate expected versus actual application behaviour.",
+      "preconditions": [
+        "Input payload used in the API request (item list, quantities, discounts).",
+        "Backend logs or debug output showing calculation steps and intermediate values.",
+        "Version\u2011controlled source of the calculation method to verify recent changes.",
+        "Unit\u2011test results for the calculation logic.",
+        "Database state (pricing tables, discount rules) at the time of the request.",
+        "Verify the expected business behaviour.",
+        "Review application logs and relevant changes."
+      ],
+      "retry_eligibility": "not_eligible",
+      "max_retries": 1,
+      "approval_status": "pending",
+      "approval_reason": null,
+      "approved_by": null,
+      "investigation_status": "likely_cause_identified",
+      "root_cause_confirmed": false
+    }
+  ]
+}

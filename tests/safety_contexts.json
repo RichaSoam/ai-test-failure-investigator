@@ -1,0 +1,21 @@
+
+{
+  "profile;scn-068": {
+    "environment_healthy": null,
+    "service_healthy": null,
+    "safe_to_repeat": null,
+    "current_retry_count": 0
+  },
+  "profile;scn-073": {
+    "environment_healthy": null,
+    "service_healthy": null,
+    "safe_to_repeat": null,
+    "current_retry_count": 0
+  },
+  "profile;scn-078": {
+    "environment_healthy": null,
+    "service_healthy": null,
+    "safe_to_repeat": null,
+    "current_retry_count": 0
+  }
+}
