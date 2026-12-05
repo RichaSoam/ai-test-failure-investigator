@@ -1,5 +1,6 @@
 
 import json
+
 from pathlib import Path
 from typing import Any
 
@@ -9,6 +10,7 @@ from src.recovery.safety_policy import (
     SafetyStatus,
     evaluate_retry_safety,
 )
+from src.recovery.approval_manager import get_human_decision
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -22,7 +24,9 @@ DEFAULT_SAFETY_CONTEXTS_PATH = (
 DEFAULT_OUTPUT_PATH = (
     PROJECT_ROOT / "test_data" / "batch_recovery_review.json"
 )
-
+DEFAULT_APPROVAL_DB_PATH = (
+    PROJECT_ROOT / "data" / "recovery_approvals.db"
+)
 
 def load_recommendations(path: str | Path) -> list[RecoveryRecommendation]:
     """Load recovery recommendations from the planner output."""
@@ -90,6 +94,7 @@ def build_batch_recovery_review(
     recommendations_path: str | Path = DEFAULT_RECOMMENDATIONS_PATH,
     safety_contexts_path: str | Path = DEFAULT_SAFETY_CONTEXTS_PATH,
     output_path: str | Path = DEFAULT_OUTPUT_PATH,
+    approval_db_path: str | Path = DEFAULT_APPROVAL_DB_PATH,
 ) -> dict[str, Any]:
     """Evaluate recovery recommendations and prepare a human review report."""
 
@@ -106,6 +111,22 @@ def build_batch_recovery_review(
 
         safety = evaluate_retry_safety(recommendation, context)
 
+        saved_decision = get_human_decision(
+            recommendation.scenario_id,
+            approval_db_path,
+        )
+
+        if saved_decision:
+            human_status = saved_decision.decision.value
+            reviewer = saved_decision.reviewer
+            review_reason = saved_decision.reason
+            approval_id = saved_decision.approval_id
+        else:
+            human_status = recommendation.approval_status.value
+            reviewer = recommendation.approved_by
+            review_reason = recommendation.approval_reason
+            approval_id = None
+
         review_items.append(
             {
                 "scenario_id": recommendation.scenario_id,
@@ -116,9 +137,10 @@ def build_batch_recovery_review(
                 "retry_eligibility": recommendation.retry_eligibility.value,
                 "safety": safety.model_dump(mode="json"),
                 "human_approval": {
-                    "status": recommendation.approval_status.value,
-                    "reviewer": recommendation.approved_by,
-                    "reason": recommendation.approval_reason,
+                    "status": human_status,
+                    "reviewer": reviewer,
+                    "reason": review_reason,
+                    "approval_id": approval_id,
                 },
                 "execution": {
                     "executed": False,
@@ -145,16 +167,33 @@ def build_batch_recovery_review(
         for item in review_items
     )
 
+    approved = sum(
+        item["human_approval"]["status"] == "approved"
+        for item in review_items
+    )
+
+    rejected = sum(
+        item["human_approval"]["status"] == "rejected"
+        for item in review_items
+    )
+
+    pending = sum(
+        item["human_approval"]["status"] == "pending"
+        for item in review_items
+    )
+
     report = {
-        "summary": {
-            "total_recommendations": total,
-            "safe_to_request_approval": safe_to_review,
-            "blocked": blocked,
-            "not_applicable": not_applicable,
-            "pending_human_decisions": total,
-            "executed_retries": 0,
+     "summary": {
+        "total_recommendations": total,
+        "safe_to_request_approval": safe_to_review,
+        "blocked": blocked,
+        "not_applicable": not_applicable,
+        "approved": approved,
+        "rejected": rejected,
+        "pending_human_decisions": pending,
+        "executed_retries": 0,
         },
-        "review_items": review_items,
+    "review_items": review_items,
     }
 
     output_path = Path(output_path)

@@ -4,7 +4,9 @@
     "safe_to_request_approval": 0,
     "blocked": 0,
     "not_applicable": 20,
-    "pending_human_decisions": 20,
+    "approved": 3,
+    "rejected": 3,
+    "pending_human_decisions": 14,
     "executed_retries": 0
   },
   "review_items": [
@@ -26,9 +28,10 @@
         ]
       },
       "human_approval": {
-        "status": "pending",
-        "reviewer": null,
-        "reason": null
+        "status": "rejected",
+        "reviewer": "Test Name",
+        "reason": "Test reason",
+        "approval_id": "85aa9313-0f6e-45c5-9927-d45a3fb03b32"
       },
       "execution": {
         "executed": false,
@@ -53,9 +56,10 @@
         ]
       },
       "human_approval": {
-        "status": "pending",
-        "reviewer": null,
-        "reason": null
+        "status": "approved",
+        "reviewer": "test123",
+        "reason": "test decision",
+        "approval_id": "819dc081-6b73-4e7b-995f-deee9a4bf8b7"
       },
       "execution": {
         "executed": false,
@@ -82,7 +86,8 @@
       "human_approval": {
         "status": "pending",
         "reviewer": null,
-        "reason": null
+        "reason": null,
+        "approval_id": null
       },
       "execution": {
         "executed": false,
@@ -109,7 +114,8 @@
       "human_approval": {
         "status": "pending",
         "reviewer": null,
-        "reason": null
+        "reason": null,
+        "approval_id": null
       },
       "execution": {
         "executed": false,
@@ -136,7 +142,8 @@
       "human_approval": {
         "status": "pending",
         "reviewer": null,
-        "reason": null
+        "reason": null,
+        "approval_id": null
       },
       "execution": {
         "executed": false,
@@ -161,9 +168,10 @@
         ]
       },
       "human_approval": {
-        "status": "pending",
-        "reviewer": null,
-        "reason": null
+        "status": "approved",
+        "reviewer": "Richa",
+        "reason": "approved",
+        "approval_id": "96a16a58-0c2f-4df0-9ca1-32829cf995f7"
       },
       "execution": {
         "executed": false,
@@ -188,9 +196,10 @@
         ]
       },
       "human_approval": {
-        "status": "pending",
-        "reviewer": null,
-        "reason": null
+        "status": "rejected",
+        "reviewer": "Richa",
+        "reason": "rejected",
+        "approval_id": "4dfee301-03ec-46a3-9794-e1e312d3401a"
       },
       "execution": {
         "executed": false,
@@ -217,7 +226,8 @@
       "human_approval": {
         "status": "pending",
         "reviewer": null,
-        "reason": null
+        "reason": null,
+        "approval_id": null
       },
       "execution": {
         "executed": false,
@@ -244,7 +254,8 @@
       "human_approval": {
         "status": "pending",
         "reviewer": null,
-        "reason": null
+        "reason": null,
+        "approval_id": null
       },
       "execution": {
         "executed": false,
@@ -271,7 +282,8 @@
       "human_approval": {
         "status": "pending",
         "reviewer": null,
-        "reason": null
+        "reason": null,
+        "approval_id": null
       },
       "execution": {
         "executed": false,
@@ -298,7 +310,8 @@
       "human_approval": {
         "status": "pending",
         "reviewer": null,
-        "reason": null
+        "reason": null,
+        "approval_id": null
       },
       "execution": {
         "executed": false,
@@ -323,9 +336,10 @@
         ]
       },
       "human_approval": {
-        "status": "pending",
-        "reviewer": null,
-        "reason": null
+        "status": "approved",
+        "reviewer": "richa",
+        "reason": "approved as network issue",
+        "approval_id": "3a368e2f-116e-4a64-8997-67c21da634b9"
       },
       "execution": {
         "executed": false,
@@ -352,7 +366,8 @@
       "human_approval": {
         "status": "pending",
         "reviewer": null,
-        "reason": null
+        "reason": null,
+        "approval_id": null
       },
       "execution": {
         "executed": false,
@@ -379,7 +394,8 @@
       "human_approval": {
         "status": "pending",
         "reviewer": null,
-        "reason": null
+        "reason": null,
+        "approval_id": null
       },
       "execution": {
         "executed": false,
@@ -406,7 +422,8 @@
       "human_approval": {
         "status": "pending",
         "reviewer": null,
-        "reason": null
+        "reason": null,
+        "approval_id": null
       },
       "execution": {
         "executed": false,
@@ -433,7 +450,8 @@
       "human_approval": {
         "status": "pending",
         "reviewer": null,
-        "reason": null
+        "reason": null,
+        "approval_id": null
       },
       "execution": {
         "executed": false,
@@ -460,7 +478,8 @@
       "human_approval": {
         "status": "pending",
         "reviewer": null,
-        "reason": null
+        "reason": null,
+        "approval_id": null
       },
       "execution": {
         "executed": false,
@@ -485,9 +504,10 @@
         ]
       },
       "human_approval": {
-        "status": "pending",
-        "reviewer": null,
-        "reason": null
+        "status": "rejected",
+        "reviewer": "Richa",
+        "reason": "Test",
+        "approval_id": "34bd8ef5-5f23-4c0f-a95d-326514b8d1cc"
       },
       "execution": {
         "executed": false,
@@ -514,7 +534,8 @@
       "human_approval": {
         "status": "pending",
         "reviewer": null,
-        "reason": null
+        "reason": null,
+        "approval_id": null
       },
       "execution": {
         "executed": false,
@@ -541,7 +562,8 @@
       "human_approval": {
         "status": "pending",
         "reviewer": null,
-        "reason": null
+        "reason": null,
+        "approval_id": null
       },
       "execution": {
         "executed": false,

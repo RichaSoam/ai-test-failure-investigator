@@ -107,8 +107,8 @@ def record_human_decision(
             safety_evaluation,
         ):
             raise ValueError(
-                "Cannot approve: recommendation is not eligible "
-                "for human approval under the approval policy."
+                "Cannot approve: safety policy does not allow "
+                "this recommendation to be approved."
             )
 
 
