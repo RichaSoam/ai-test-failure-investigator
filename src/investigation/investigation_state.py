@@ -34,3 +34,7 @@ class InvestigationState(TypedDict, total=False):
     current_step: str
     errors: list[str]
     status: str
+
+    # Configurable input files
+    core_analysis_file: str
+    classification_file: str

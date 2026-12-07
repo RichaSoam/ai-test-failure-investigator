@@ -1,5 +1,6 @@
 
 import json
+import argparse
 from pathlib import Path
 
 from src.ingestion.cucumber_parser import parse_cucumber_report
@@ -14,11 +15,15 @@ METADATA_FILE = ROOT / "test_data" / "execution_metadata.json"
 OUTPUT_FILE = ROOT / "test_data" / "core_analysis.json"
 
 
-def main():
+def main(
+    report_file=REPORT_FILE,
+    metadata_file=METADATA_FILE,
+    output_file=OUTPUT_FILE,
+):
 
     parsed_data = parse_cucumber_report(
-        REPORT_FILE,
-        METADATA_FILE
+        report_file,
+        metadata_file
     )
 
     scenarios = parsed_data["scenarios"]
@@ -90,7 +95,9 @@ def main():
         },
     }
 
-    OUTPUT_FILE.write_text(
+    output_file.parent.mkdir(parents=True, exist_ok=True)
+
+    output_file.write_text(
         json.dumps(result, indent=2),
         encoding="utf-8"
     )
@@ -116,8 +123,39 @@ def main():
         comparisons_with_cross_feature_matches
     )
 
-    print("\nSaved core analysis to:", OUTPUT_FILE)
+    print("\nSaved core analysis to:", output_file)
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(
+        description="Run Cucumber failure grouping and scenario comparison."
+    )
+
+    parser.add_argument(
+        "--report",
+        type=Path,
+        default=REPORT_FILE,
+        help="Path to Cucumber JSON report",
+    )
+
+    parser.add_argument(
+        "--metadata",
+        type=Path,
+        default=METADATA_FILE,
+        help="Path to execution metadata JSON",
+    )
+
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=OUTPUT_FILE,
+        help="Path for core analysis output JSON",
+    )
+
+    args = parser.parse_args()
+
+    main(
+        report_file=args.report,
+        metadata_file=args.metadata,
+        output_file=args.output,
+    )

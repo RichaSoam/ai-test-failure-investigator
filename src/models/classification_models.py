@@ -21,7 +21,12 @@ FailureCategory = Literal[
 
 
 class FailureClassification(BaseModel):
-    """Structured AI classification of a test failure."""
+    """Structured classification of a test failure.
+
+    needs_more_evidence indicates whether additional evidence is required
+    to assign a reliable failure category. It does not indicate whether
+    the underlying root cause has been confirmed.
+    """
 
     model_config = ConfigDict(extra="forbid")
 

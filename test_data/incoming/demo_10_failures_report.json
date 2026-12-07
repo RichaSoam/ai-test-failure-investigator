@@ -1,0 +1,760 @@
+[
+  {
+    "id": "auth-feature-01",
+    "keyword": "Feature",
+    "line": 1,
+    "name": "Authentication & SSO - Workflow Suite 01",
+    "uri": "classpath:features/auth/auth-feature-01.feature",
+    "tags": [
+      {
+        "name": "@auth"
+      },
+      {
+        "name": "@nexuspay"
+      }
+    ],
+    "elements": [
+      {
+        "id": "auth-feature-01;scenario-01",
+        "keyword": "Scenario",
+        "line": 18,
+        "name": "Verify Authentication & SSO business rule #1 in suite 1",
+        "type": "scenario",
+        "tags": [
+          {
+            "name": "@auth"
+          },
+          {
+            "name": "@regression"
+          },
+          {
+            "name": "@suite_01"
+          }
+        ],
+        "steps": [
+          {
+            "keyword": "Given ",
+            "line": 20,
+            "name": "an authenticated session for Authentication & SSO service",
+            "match": {
+              "location": "com.nexuspay.steps.AuthSteps.setupContext()"
+            },
+            "result": {
+              "duration": 915523129,
+              "status": "passed"
+            }
+          },
+          {
+            "keyword": "When ",
+            "line": 21,
+            "name": "the user executes Authentication & SSO action variant 1",
+            "match": {
+              "location": "com.nexuspay.steps.AuthSteps.executeAction(1)"
+            },
+            "result": {
+              "duration": 14723713178,
+              "status": "failed",
+              "error_message": "java.lang.IllegalStateException: Test user 'qa_user_tier1_042@nexuspay.io' is locked due to exceeding max login attempts in prior run\n\tat com.nexuspay.data.UserPoolManager.acquireActiveUser(UserPoolManager.java:108)\n\tat com.nexuspay.steps.AuthSteps.givenActiveUser(AuthSteps.java:19)"
+            }
+          },
+          {
+            "keyword": "And ",
+            "line": 22,
+            "name": "the system processes downstream state for auth",
+            "match": {
+              "location": "com.nexuspay.steps.AuthSteps.processState()"
+            },
+            "result": {
+              "duration": 0,
+              "status": "skipped"
+            }
+          },
+          {
+            "keyword": "Then ",
+            "line": 23,
+            "name": "the Authentication & SSO outcome should match expected audit criteria",
+            "match": {
+              "location": "com.nexuspay.steps.AuthSteps.verifyOutcome()"
+            },
+            "result": {
+              "duration": 0,
+              "status": "skipped"
+            }
+          }
+        ]
+      },
+      {
+        "id": "auth-feature-01;scenario-03",
+        "keyword": "Scenario",
+        "line": 38,
+        "name": "Verify Authentication & SSO business rule #3 in suite 1",
+        "type": "scenario",
+        "tags": [
+          {
+            "name": "@auth"
+          },
+          {
+            "name": "@regression"
+          },
+          {
+            "name": "@suite_01"
+          }
+        ],
+        "steps": [
+          {
+            "keyword": "Given ",
+            "line": 40,
+            "name": "an authenticated session for Authentication & SSO service",
+            "match": {
+              "location": "com.nexuspay.steps.AuthSteps.setupContext()"
+            },
+            "result": {
+              "duration": 391266931,
+              "status": "passed"
+            }
+          },
+          {
+            "keyword": "When ",
+            "line": 41,
+            "name": "the user executes Authentication & SSO action variant 3",
+            "match": {
+              "location": "com.nexuspay.steps.AuthSteps.executeAction(3)"
+            },
+            "result": {
+              "duration": 218747287,
+              "status": "passed"
+            }
+          },
+          {
+            "keyword": "And ",
+            "line": 42,
+            "name": "the system processes downstream state for auth",
+            "match": {
+              "location": "com.nexuspay.steps.AuthSteps.processState()"
+            },
+            "result": {
+              "duration": 513016614,
+              "status": "passed"
+            }
+          },
+          {
+            "keyword": "Then ",
+            "line": 43,
+            "name": "the Authentication & SSO outcome should match expected audit criteria",
+            "match": {
+              "location": "com.nexuspay.steps.AuthSteps.verifyOutcome()"
+            },
+            "result": {
+              "duration": 17770210649,
+              "status": "failed",
+              "error_message": "org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {\"method\":\"xpath\",\"selector\":\"//button[@data-testid='legacy-kyc-upload-btn']\"}\n\tat org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)\n\tat com.nexuspay.pages.KycPage.clickUploadDocument(KycPage.java:77)\n\tat com.nexuspay.steps.KycSteps.uploadIdentityDocument(KycSteps.java:45)"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kyc-feature-02",
+    "keyword": "Feature",
+    "line": 1,
+    "name": "User Profile & KYC - Workflow Suite 02",
+    "uri": "classpath:features/kyc/kyc-feature-02.feature",
+    "tags": [
+      {
+        "name": "@kyc"
+      },
+      {
+        "name": "@nexuspay"
+      }
+    ],
+    "elements": [
+      {
+        "id": "kyc-feature-02;scenario-01",
+        "keyword": "Scenario",
+        "line": 18,
+        "name": "Verify User Profile & KYC business rule #1 in suite 2",
+        "type": "scenario",
+        "tags": [
+          {
+            "name": "@kyc"
+          },
+          {
+            "name": "@regression"
+          },
+          {
+            "name": "@suite_02"
+          }
+        ],
+        "steps": [
+          {
+            "keyword": "Given ",
+            "line": 20,
+            "name": "an authenticated session for User Profile & KYC service",
+            "match": {
+              "location": "com.nexuspay.steps.KycSteps.setupContext()"
+            },
+            "result": {
+              "duration": 213215224,
+              "status": "passed"
+            }
+          },
+          {
+            "keyword": "When ",
+            "line": 21,
+            "name": "the user executes User Profile & KYC action variant 1",
+            "match": {
+              "location": "com.nexuspay.steps.KycSteps.executeAction(1)"
+            },
+            "result": {
+              "duration": 1483297492,
+              "status": "failed",
+              "error_message": "org.openqa.selenium.StaleElementReferenceException: stale element reference: stale element not found in the current frame (Session info: chrome=128.0.6613.119)\n\tat com.nexuspay.pages.LedgerPage.getLatestTransactionRow(LedgerPage.java:210)\n\tat com.nexuspay.steps.LedgerSteps.validateTransactionStatus(LedgerSteps.java:112)"
+            }
+          },
+          {
+            "keyword": "And ",
+            "line": 22,
+            "name": "the system processes downstream state for kyc",
+            "match": {
+              "location": "com.nexuspay.steps.KycSteps.processState()"
+            },
+            "result": {
+              "duration": 0,
+              "status": "skipped"
+            }
+          },
+          {
+            "keyword": "Then ",
+            "line": 23,
+            "name": "the User Profile & KYC outcome should match expected audit criteria",
+            "match": {
+              "location": "com.nexuspay.steps.KycSteps.verifyOutcome()"
+            },
+            "result": {
+              "duration": 0,
+              "status": "skipped"
+            }
+          }
+        ]
+      },
+      {
+        "id": "kyc-feature-02;scenario-02",
+        "keyword": "Scenario",
+        "line": 28,
+        "name": "Verify User Profile & KYC business rule #2 in suite 2",
+        "type": "scenario",
+        "tags": [
+          {
+            "name": "@kyc"
+          },
+          {
+            "name": "@regression"
+          },
+          {
+            "name": "@suite_02"
+          }
+        ],
+        "steps": [
+          {
+            "keyword": "Given ",
+            "line": 30,
+            "name": "an authenticated session for User Profile & KYC service",
+            "match": {
+              "location": "com.nexuspay.steps.KycSteps.setupContext()"
+            },
+            "result": {
+              "duration": 702070932,
+              "status": "passed"
+            }
+          },
+          {
+            "keyword": "When ",
+            "line": 31,
+            "name": "the user executes User Profile & KYC action variant 2",
+            "match": {
+              "location": "com.nexuspay.steps.KycSteps.executeAction(2)"
+            },
+            "result": {
+              "duration": 10112156717,
+              "status": "failed",
+              "error_message": "java.net.ConnectException: Failed to connect to auth-staging.internal.nexuspay.io/10.240.12.88:8443 - Connection refused\n\tat okhttp3.internal.connection.RealConnection.connectSocket(RealConnection.java:247)\n\tat com.nexuspay.api.AuthClient.authenticate(AuthClient.java:38)\n\tat com.nexuspay.steps.AuthSteps.loginViaSSO(AuthSteps.java:29)"
+            }
+          },
+          {
+            "keyword": "And ",
+            "line": 32,
+            "name": "the system processes downstream state for kyc",
+            "match": {
+              "location": "com.nexuspay.steps.KycSteps.processState()"
+            },
+            "result": {
+              "duration": 0,
+              "status": "skipped"
+            }
+          },
+          {
+            "keyword": "Then ",
+            "line": 33,
+            "name": "the User Profile & KYC outcome should match expected audit criteria",
+            "match": {
+              "location": "com.nexuspay.steps.KycSteps.verifyOutcome()"
+            },
+            "result": {
+              "duration": 0,
+              "status": "skipped"
+            }
+          }
+        ]
+      },
+      {
+        "id": "kyc-feature-02;scenario-03",
+        "keyword": "Scenario",
+        "line": 38,
+        "name": "Verify User Profile & KYC business rule #3 in suite 2",
+        "type": "scenario",
+        "tags": [
+          {
+            "name": "@kyc"
+          },
+          {
+            "name": "@regression"
+          },
+          {
+            "name": "@suite_02"
+          }
+        ],
+        "steps": [
+          {
+            "keyword": "Given ",
+            "line": 40,
+            "name": "an authenticated session for User Profile & KYC service",
+            "match": {
+              "location": "com.nexuspay.steps.KycSteps.setupContext()"
+            },
+            "result": {
+              "duration": 926693898,
+              "status": "passed"
+            }
+          },
+          {
+            "keyword": "When ",
+            "line": 41,
+            "name": "the user executes User Profile & KYC action variant 3",
+            "match": {
+              "location": "com.nexuspay.steps.KycSteps.executeAction(3)"
+            },
+            "result": {
+              "duration": 1154500765,
+              "status": "passed"
+            }
+          },
+          {
+            "keyword": "And ",
+            "line": 42,
+            "name": "the system processes downstream state for kyc",
+            "match": {
+              "location": "com.nexuspay.steps.KycSteps.processState()"
+            },
+            "result": {
+              "duration": 1097451608,
+              "status": "passed"
+            }
+          },
+          {
+            "keyword": "Then ",
+            "line": 43,
+            "name": "the User Profile & KYC outcome should match expected audit criteria",
+            "match": {
+              "location": "com.nexuspay.steps.KycSteps.verifyOutcome()"
+            },
+            "result": {
+              "duration": 20132480602,
+              "status": "failed",
+              "error_message": "org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {\"method\":\"xpath\",\"selector\":\"//button[@data-testid='legacy-kyc-upload-btn']\"}\n\tat org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)\n\tat com.nexuspay.pages.KycPage.clickUploadDocument(KycPage.java:77)\n\tat com.nexuspay.steps.KycSteps.uploadIdentityDocument(KycSteps.java:45)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "kyc-feature-02;scenario-04",
+        "keyword": "Scenario",
+        "line": 48,
+        "name": "Verify User Profile & KYC business rule #4 in suite 2",
+        "type": "scenario",
+        "tags": [
+          {
+            "name": "@kyc"
+          },
+          {
+            "name": "@regression"
+          },
+          {
+            "name": "@suite_02"
+          }
+        ],
+        "steps": [
+          {
+            "keyword": "Given ",
+            "line": 50,
+            "name": "an authenticated session for User Profile & KYC service",
+            "match": {
+              "location": "com.nexuspay.steps.KycSteps.setupContext()"
+            },
+            "result": {
+              "duration": 1017043303,
+              "status": "passed"
+            }
+          },
+          {
+            "keyword": "When ",
+            "line": 51,
+            "name": "the user executes User Profile & KYC action variant 4",
+            "match": {
+              "location": "com.nexuspay.steps.KycSteps.executeAction(4)"
+            },
+            "result": {
+              "duration": 587077308,
+              "status": "passed"
+            }
+          },
+          {
+            "keyword": "And ",
+            "line": 52,
+            "name": "the system processes downstream state for kyc",
+            "match": {
+              "location": "com.nexuspay.steps.KycSteps.processState()"
+            },
+            "result": {
+              "duration": 1317804383,
+              "status": "failed",
+              "error_message": "org.openqa.selenium.ElementClickInterceptedException: element click intercepted: Element <button id='submit-transfer-btn'> is not clickable at point (640, 512). Other element would receive the click: <div class='loading-spinner-overlay'></div>\n\tat org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:138)\n\tat com.nexuspay.pages.TransferPage.clickSubmit(TransferPage.java:95)\n\tat com.nexuspay.steps.TransferSteps.submitP2PTransfer(TransferSteps.java:64)"
+            }
+          },
+          {
+            "keyword": "Then ",
+            "line": 53,
+            "name": "the User Profile & KYC outcome should match expected audit criteria",
+            "match": {
+              "location": "com.nexuspay.steps.KycSteps.verifyOutcome()"
+            },
+            "result": {
+              "duration": 0,
+              "status": "skipped"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wallet-feature-03",
+    "keyword": "Feature",
+    "line": 1,
+    "name": "Digital Wallet & Top-up - Workflow Suite 03",
+    "uri": "classpath:features/wallet/wallet-feature-03.feature",
+    "tags": [
+      {
+        "name": "@wallet"
+      },
+      {
+        "name": "@nexuspay"
+      }
+    ],
+    "elements": [
+      {
+        "id": "wallet-feature-03;scenario-01",
+        "keyword": "Scenario",
+        "line": 18,
+        "name": "Verify Digital Wallet & Top-up business rule #1 in suite 3",
+        "type": "scenario",
+        "tags": [
+          {
+            "name": "@wallet"
+          },
+          {
+            "name": "@regression"
+          },
+          {
+            "name": "@suite_03"
+          }
+        ],
+        "steps": [
+          {
+            "keyword": "Given ",
+            "line": 20,
+            "name": "an authenticated session for Digital Wallet & Top-up service",
+            "match": {
+              "location": "com.nexuspay.steps.WalletSteps.setupContext()"
+            },
+            "result": {
+              "duration": 604814084,
+              "status": "passed"
+            }
+          },
+          {
+            "keyword": "When ",
+            "line": 21,
+            "name": "the user executes Digital Wallet & Top-up action variant 1",
+            "match": {
+              "location": "com.nexuspay.steps.WalletSteps.executeAction(1)"
+            },
+            "result": {
+              "duration": 15150572732,
+              "status": "failed",
+              "error_message": "java.lang.AssertionError: Expected HTTP status 200 OK from /api/v2/disputes/create, but received 500 Internal Server Error: {\"error\":\"NullPointerException in DisputeService.calculateRefundEligibility\"}\n\tat com.nexuspay.api.DisputeApiClient.createDispute(DisputeApiClient.java:61)\n\tat com.nexuspay.steps.DisputeSteps.submitDisputeRequest(DisputeSteps.java:49)"
+            }
+          },
+          {
+            "keyword": "And ",
+            "line": 22,
+            "name": "the system processes downstream state for wallet",
+            "match": {
+              "location": "com.nexuspay.steps.WalletSteps.processState()"
+            },
+            "result": {
+              "duration": 0,
+              "status": "skipped"
+            }
+          },
+          {
+            "keyword": "Then ",
+            "line": 23,
+            "name": "the Digital Wallet & Top-up outcome should match expected audit criteria",
+            "match": {
+              "location": "com.nexuspay.steps.WalletSteps.verifyOutcome()"
+            },
+            "result": {
+              "duration": 0,
+              "status": "skipped"
+            }
+          }
+        ]
+      },
+      {
+        "id": "wallet-feature-03;scenario-02",
+        "keyword": "Scenario",
+        "line": 28,
+        "name": "Verify Digital Wallet & Top-up business rule #2 in suite 3",
+        "type": "scenario",
+        "tags": [
+          {
+            "name": "@wallet"
+          },
+          {
+            "name": "@regression"
+          },
+          {
+            "name": "@suite_03"
+          }
+        ],
+        "steps": [
+          {
+            "keyword": "Given ",
+            "line": 30,
+            "name": "an authenticated session for Digital Wallet & Top-up service",
+            "match": {
+              "location": "com.nexuspay.steps.WalletSteps.setupContext()"
+            },
+            "result": {
+              "duration": 843830224,
+              "status": "passed"
+            }
+          },
+          {
+            "keyword": "When ",
+            "line": 31,
+            "name": "the user executes Digital Wallet & Top-up action variant 2",
+            "match": {
+              "location": "com.nexuspay.steps.WalletSteps.executeAction(2)"
+            },
+            "result": {
+              "duration": 255675387,
+              "status": "passed"
+            }
+          },
+          {
+            "keyword": "And ",
+            "line": 32,
+            "name": "the system processes downstream state for wallet",
+            "match": {
+              "location": "com.nexuspay.steps.WalletSteps.processState()"
+            },
+            "result": {
+              "duration": 215082363,
+              "status": "passed"
+            }
+          },
+          {
+            "keyword": "Then ",
+            "line": 33,
+            "name": "the Digital Wallet & Top-up outcome should match expected audit criteria",
+            "match": {
+              "location": "com.nexuspay.steps.WalletSteps.verifyOutcome()"
+            },
+            "result": {
+              "duration": 23704081722,
+              "status": "failed",
+              "error_message": "org.openqa.selenium.StaleElementReferenceException: stale element reference: stale element not found in the current frame (Session info: chrome=128.0.6613.119)\n\tat com.nexuspay.pages.LedgerPage.getLatestTransactionRow(LedgerPage.java:210)\n\tat com.nexuspay.steps.LedgerSteps.validateTransactionStatus(LedgerSteps.java:112)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "wallet-feature-03;scenario-03",
+        "keyword": "Scenario",
+        "line": 38,
+        "name": "Verify Digital Wallet & Top-up business rule #3 in suite 3",
+        "type": "scenario",
+        "tags": [
+          {
+            "name": "@wallet"
+          },
+          {
+            "name": "@regression"
+          },
+          {
+            "name": "@suite_03"
+          }
+        ],
+        "steps": [
+          {
+            "keyword": "Given ",
+            "line": 40,
+            "name": "an authenticated session for Digital Wallet & Top-up service",
+            "match": {
+              "location": "com.nexuspay.steps.WalletSteps.setupContext()"
+            },
+            "result": {
+              "duration": 416992705,
+              "status": "passed"
+            }
+          },
+          {
+            "keyword": "When ",
+            "line": 41,
+            "name": "the user executes Digital Wallet & Top-up action variant 3",
+            "match": {
+              "location": "com.nexuspay.steps.WalletSteps.executeAction(3)"
+            },
+            "result": {
+              "duration": 355718272,
+              "status": "passed"
+            }
+          },
+          {
+            "keyword": "And ",
+            "line": 42,
+            "name": "the system processes downstream state for wallet",
+            "match": {
+              "location": "com.nexuspay.steps.WalletSteps.processState()"
+            },
+            "result": {
+              "duration": 18496810223,
+              "status": "failed",
+              "error_message": "java.net.ConnectException: Failed to connect to auth-staging.internal.nexuspay.io/10.240.12.88:8443 - Connection refused\n\tat okhttp3.internal.connection.RealConnection.connectSocket(RealConnection.java:247)\n\tat com.nexuspay.api.AuthClient.authenticate(AuthClient.java:38)\n\tat com.nexuspay.steps.AuthSteps.loginViaSSO(AuthSteps.java:29)"
+            }
+          },
+          {
+            "keyword": "Then ",
+            "line": 43,
+            "name": "the Digital Wallet & Top-up outcome should match expected audit criteria",
+            "match": {
+              "location": "com.nexuspay.steps.WalletSteps.verifyOutcome()"
+            },
+            "result": {
+              "duration": 0,
+              "status": "skipped"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p2p-feature-04",
+    "keyword": "Feature",
+    "line": 1,
+    "name": "Peer-to-Peer Transfers - Workflow Suite 04",
+    "uri": "classpath:features/p2p/p2p-feature-04.feature",
+    "tags": [
+      {
+        "name": "@p2p"
+      },
+      {
+        "name": "@nexuspay"
+      }
+    ],
+    "elements": [
+      {
+        "id": "p2p-feature-04;scenario-01",
+        "keyword": "Scenario",
+        "line": 18,
+        "name": "Verify Peer-to-Peer Transfers business rule #1 in suite 4",
+        "type": "scenario",
+        "tags": [
+          {
+            "name": "@p2p"
+          },
+          {
+            "name": "@regression"
+          },
+          {
+            "name": "@suite_04"
+          }
+        ],
+        "steps": [
+          {
+            "keyword": "Given ",
+            "line": 20,
+            "name": "an authenticated session for Peer-to-Peer Transfers service",
+            "match": {
+              "location": "com.nexuspay.steps.P2pSteps.setupContext()"
+            },
+            "result": {
+              "duration": 625808013,
+              "status": "passed"
+            }
+          },
+          {
+            "keyword": "When ",
+            "line": 21,
+            "name": "the user executes Peer-to-Peer Transfers action variant 1",
+            "match": {
+              "location": "com.nexuspay.steps.P2pSteps.executeAction(1)"
+            },
+            "result": {
+              "duration": 1017607278,
+              "status": "passed"
+            }
+          },
+          {
+            "keyword": "And ",
+            "line": 22,
+            "name": "the system processes downstream state for p2p",
+            "match": {
+              "location": "com.nexuspay.steps.P2pSteps.processState()"
+            },
+            "result": {
+              "duration": 29969269991,
+              "status": "failed",
+              "error_message": "org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {\"method\":\"xpath\",\"selector\":\"//button[@data-testid='legacy-kyc-upload-btn']\"}\n\tat org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)\n\tat com.nexuspay.pages.KycPage.clickUploadDocument(KycPage.java:77)\n\tat com.nexuspay.steps.KycSteps.uploadIdentityDocument(KycSteps.java:45)"
+            }
+          },
+          {
+            "keyword": "Then ",
+            "line": 23,
+            "name": "the Peer-to-Peer Transfers outcome should match expected audit criteria",
+            "match": {
+              "location": "com.nexuspay.steps.P2pSteps.verifyOutcome()"
+            },
+            "result": {
+              "duration": 0,
+              "status": "skipped"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

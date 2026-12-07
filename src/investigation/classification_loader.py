@@ -63,7 +63,11 @@ def load_classifications_node(
 ) -> dict[str, Any]:
     """LangGraph node that loads existing AI classifications."""
 
-    classifications = load_classifications()
+    file_path = Path(
+        state.get("classification_file", str(CLASSIFICATION_FILE))
+    )
+
+    classifications = load_classifications(file_path)
 
     execution_id = state.get("execution_id")
 

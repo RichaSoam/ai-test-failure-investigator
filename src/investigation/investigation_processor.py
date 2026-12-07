@@ -1,4 +1,5 @@
 
+import logging
 from typing import Any
 
 from src.investigation.react_agent import build_react_agent
@@ -10,6 +11,9 @@ from src.models.investigation_models import (
     AlternativeExplanation,
 )
 from src.models.investigation_analysis import InvestigationAnalysis
+
+
+logger = logging.getLogger(__name__)
 
 
 def assign_investigation_status(
@@ -149,24 +153,32 @@ def build_evidence_items(
         )
 
     # Historical human-reviewed feedback
+    # These field names match the investigation_feedback database table.
     for feedback in historical_feedback:
-        description = (
-            feedback.get("corrected_category")
-            or feedback.get("root_cause")
-            or feedback.get("feedback")
-            or feedback.get("review_comment")
+        description_parts = [
+            f"Scenario: {feedback.get('scenario_id')}",
+            f"AI predicted category: {feedback.get('ai_predicted_category')}",
+            f"Human corrected category: {feedback.get('human_corrected_category')}",
+            f"Review notes: {feedback.get('review_notes')}",
+            f"AI recommendation: {feedback.get('ai_recommendation')}",
+            f"Human decision: {feedback.get('human_decision')}",
+            f"Rerun outcome: {feedback.get('rerun_outcome')}",
+        ]
+
+        description = "; ".join(
+            part for part in description_parts
+            if part and not part.endswith(": None")
         )
 
-        if description:
-            evidence.append(
-                EvidenceItem(
-                    source="Historical human-reviewed feedback",
-                    description=str(description),
-                    application=feedback.get("application"),
-                    version=feedback.get("application_version"),
-                    evidence_type="historical_feedback",
-                )
+        evidence.append(
+            EvidenceItem(
+                source="Historical human-reviewed feedback",
+                description=description,
+                application=feedback.get("application"),
+                version=feedback.get("application_version"),
+                evidence_type="historical_feedback",
             )
+        )
 
     return evidence
 
@@ -271,103 +283,118 @@ Provide a clear investigation of this scenario.
         )
 
     # ---------------------------------------------------------
-    # 2. Request concise structured analysis
+    # 2. Request structured analysis
     # ---------------------------------------------------------
 
+    required_knowledge_sources = sorted({
+    document.get("source_file")
+    for document in knowledge_records
+    if document.get("source_file")
+})
+
+    # Keep at most two excerpts per source file.
+    # Retriever ordering is preserved.
+    knowledge_by_source = {}
+
+    for record in knowledge_records:
+        source = record.get("source_file")
+
+        if not source:
+            continue
+
+        snippet = (record.get("content") or "").strip()
+
+        if snippet:
+            knowledge_by_source.setdefault(source, [])
+
+            if len(knowledge_by_source[source]) < 2:
+                knowledge_by_source[source].append(snippet[:450])
+
+    compact_knowledge = [
+        {
+            "source_file": source,
+            "content": "\n".join(chunks)
+        }
+        for source, chunks in sorted(knowledge_by_source.items())
+    ]
+
+    compact_investigation = str(content or "")[:3500]
+
+
     analysis_prompt = f"""
-Analyse the investigation below and return a JSON object
-matching the InvestigationAnalysis schema.
-
-FAILURE EVIDENCE ASSESSMENT
-
-Assess the original Cucumber exception and stack trace separately.
-
-Determine whether they support the immediate failure mechanism
-described in likely_cause.
-
-For example:
-- NoSuchDriverError with "Browser session is no longer available"
-  supports the immediate mechanism that the WebDriver session was
-  unavailable when the action was attempted.
-- It does not establish why the session became unavailable.
-
-The failure evidence assessment must explain:
-- What the original failure directly establishes.
-- Whether it supports the stated likely cause.
-- What underlying trigger remains unknown.
-
-KNOWLEDGE ASSESSMENT
-
-Assess every distinct retrieved source_file exactly once.
-
-A document can be relevant without supporting the likely cause.
-Do not mark a document as supporting a cause merely because it
-mentions a general UI, network, synchronization, or automation issue.
-
-ALTERNATIVE EXPLANATIONS
-
-Alternative explanations are hypotheses, not established facts.
-
-Only include supporting_evidence when the supplied source explicitly
-supports that alternative.
-
-Never cite missing evidence as supporting evidence.
-If no supplied source supports an alternative explanation,
-return an empty supporting_evidence list.
+Return a JSON object matching the InvestigationAnalysis schema.
 
 SCENARIO
 ID: {scenario_id}
 Name: {scenario_name}
 Predicted category: {classification.get("category", "unknown")}
-
-APPLICATION
-{application}, version {application_version}
+Application: {application}
+Version: {application_version}
 
 INVESTIGATION
-{content}
+{compact_investigation}
 
 ORIGINAL CLASSIFICATION EVIDENCE
 {classification.get("evidence", [])}
 
 RETRIEVED APPLICATION KNOWLEDGE
-{knowledge_records}
+{compact_knowledge}
 
 HISTORICAL HUMAN-REVIEWED FEEDBACK
-{historical_feedback}
+Do not repeat historical feedback here.
+It was already supplied to the investigation stage.
+
+FAILURE EVIDENCE ASSESSMENT
+- Assess the original Cucumber exception and stack trace separately.
+- Explain what the failure directly establishes.
+- State whether it supports the immediate failure mechanism in likely_cause.
+- Explain what underlying trigger remains unknown.
+- Do not infer the underlying trigger without evidence.
+
+KNOWLEDGE ASSESSMENT
+1. Return exactly one entry for every distinct source_file in the authoritative list.
+2. Use the exact source filename.
+3. Assess relevance using the retrieved content.
+4. A relevant document does not necessarily support the likely cause.
+5. Set supports_likely_cause or contradicts_likely_cause to true
+   only when the document provides evidence.
+6. Mark unrelated documents as not relevant.
+7. Never invent document content.
+8. If the authoritative list is empty, return an empty list.
 
 RULES
-- Treat the initial classification as a hypothesis.
-- Do not invent evidence or application behaviour.
-- Use actual document content when assessing relevance.
+- Treat classification as a hypothesis.
 - Keep historical feedback separate from application knowledge.
 - Historical feedback alone does not prove the current cause.
 - State missing evidence explicitly.
-- Return recommended actions as a list of strings.
-- Confidence must be between 0.0 and 1.0.
+- likely_cause must describe a specific failure mechanism,
+  not just a classification label.
 - Do not claim root cause confirmation.
+- Recommended actions must be a list of strings.
+- Confidence must be between 0.0 and 1.0.
 - Return JSON only, without Markdown fences.
-- Return exactly one knowledge_assessment entry per distinct source_file.
-- Use the source_file value exactly as supplied.
-- Do not create multiple assessments for different chunks of the same file.
-- Do not invent a source_file that was not retrieved.
 
-LIKELY CAUSE REQUIREMENTS
-
-- likely_cause must describe a specific failure mechanism or
-  evidence-supported explanation.
-- Never return only a classification label such as
-  "environment", "locator", "synchronization", or "api_backend".
-- Keep the predicted category separate from the likely cause.
-- Describe what the evidence establishes and what remains unknown.
-- Do not invent the underlying trigger.
-- If the exception establishes only the immediate failure
-  mechanism, describe that mechanism explicitly.
-
+JSON SCHEMA
 {InvestigationAnalysis.model_json_schema()}
 """
 
     analysis_llm = build_llm()
+
+    logger.info(
+        "Analysis prompt: scenario=%s, characters=%s",
+        scenario_id,
+        len(analysis_prompt),
+    )
+
     analysis_response = analysis_llm.invoke(analysis_prompt)
+
+    logger.info(
+        "Analysis token usage: %s",
+        getattr(analysis_response, "usage_metadata", None)
+        or (
+            getattr(analysis_response, "response_metadata", {}) or {}
+            ).get("token_usage"),
+    )
 
     analysis_content = analysis_response.content
 
@@ -390,8 +417,11 @@ LIKELY CAUSE REQUIREMENTS
         analysis_content
     )
 
-    print("\n===== STRUCTURED ANALYSIS =====")
-    print(analysis.model_dump_json(indent=2))
+    logger.debug(
+        "Structured analysis for %s:\n%s",
+        scenario_id,
+        analysis.model_dump_json(indent=2),
+    )
 
     # ---------------------------------------------------------
     # 3. Assemble evidence from original source records
@@ -494,7 +524,10 @@ LIKELY CAUSE REQUIREMENTS
 
     investigation = assign_investigation_status(investigation)
 
-    print("\n===== FINAL INVESTIGATION =====")
-    print(investigation.model_dump_json(indent=2))
+    logger.debug(
+        "Final investigation for %s:\n%s",
+        scenario_id,
+        investigation.model_dump_json(indent=2),
+    )
 
     return investigation.model_dump()

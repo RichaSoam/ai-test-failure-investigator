@@ -1,0 +1,88 @@
+[
+  {
+    "id": "auth-feature-01",
+    "keyword": "Feature",
+    "line": 1,
+    "name": "Authentication & SSO - Workflow Suite 01",
+    "uri": "classpath:features/auth/auth-feature-01.feature",
+    "tags": [
+      {
+        "name": "@auth"
+      },
+      {
+        "name": "@nexuspay"
+      }
+    ],
+    "elements": [
+      {
+        "id": "auth-feature-01;scenario-01",
+        "keyword": "Scenario",
+        "line": 18,
+        "name": "Verify Authentication & SSO business rule #1 in suite 1",
+        "type": "scenario",
+        "tags": [
+          {
+            "name": "@auth"
+          },
+          {
+            "name": "@regression"
+          },
+          {
+            "name": "@suite_01"
+          }
+        ],
+        "steps": [
+          {
+            "keyword": "Given ",
+            "line": 20,
+            "name": "an authenticated session for Authentication & SSO service",
+            "match": {
+              "location": "com.nexuspay.steps.AuthSteps.setupContext()"
+            },
+            "result": {
+              "duration": 915523129,
+              "status": "passed"
+            }
+          },
+          {
+            "keyword": "When ",
+            "line": 21,
+            "name": "the user executes Authentication & SSO action variant 1",
+            "match": {
+              "location": "com.nexuspay.steps.AuthSteps.executeAction(1)"
+            },
+            "result": {
+              "duration": 14723713178,
+              "status": "failed",
+              "error_message": "java.lang.IllegalStateException: Test user 'qa_user_tier1_042@nexuspay.io' is locked due to exceeding max login attempts in prior run\n\tat com.nexuspay.data.UserPoolManager.acquireActiveUser(UserPoolManager.java:108)\n\tat com.nexuspay.steps.AuthSteps.givenActiveUser(AuthSteps.java:19)"
+            }
+          },
+          {
+            "keyword": "And ",
+            "line": 22,
+            "name": "the system processes downstream state for auth",
+            "match": {
+              "location": "com.nexuspay.steps.AuthSteps.processState()"
+            },
+            "result": {
+              "duration": 0,
+              "status": "skipped"
+            }
+          },
+          {
+            "keyword": "Then ",
+            "line": 23,
+            "name": "the Authentication & SSO outcome should match expected audit criteria",
+            "match": {
+              "location": "com.nexuspay.steps.AuthSteps.verifyOutcome()"
+            },
+            "result": {
+              "duration": 0,
+              "status": "skipped"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

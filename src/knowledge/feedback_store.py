@@ -119,16 +119,23 @@ def get_feedback_by_scenario(scenario_id: str):
         return [dict(row) for row in rows]
 
 
+
 def get_reviewed_feedback(
     application: str,
     application_version: str | None = None,
 ):
     query = """
         SELECT *
-        FROM investigation_feedback
-        WHERE application = ?
-          AND human_reviewed = 1
-          AND human_corrected_category IS NOT NULL
+        FROM (
+            SELECT *,
+                   ROW_NUMBER() OVER (
+                       PARTITION BY scenario_id
+                       ORDER BY created_at DESC, id DESC
+                   ) AS row_num
+            FROM investigation_feedback
+            WHERE application = ?
+              AND human_reviewed = 1
+              AND human_corrected_category IS NOT NULL
     """
 
     parameters = [application]
@@ -137,7 +144,11 @@ def get_reviewed_feedback(
         query += " AND application_version = ?"
         parameters.append(application_version)
 
-    query += " ORDER BY created_at DESC"
+    query += """
+        )
+        WHERE row_num = 1
+        ORDER BY created_at DESC, id DESC
+    """
 
     with get_connection() as connection:
         rows = connection.execute(query, parameters).fetchall()

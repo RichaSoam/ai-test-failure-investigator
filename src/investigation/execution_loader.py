@@ -47,7 +47,11 @@ def load_execution_node(
     Loads Stage 6 analysis and updates shared workflow state.
     """
 
-    data = load_execution_analysis()
+    file_path = Path(
+        state.get("core_analysis_file", str(CORE_ANALYSIS_FILE))
+    )
+
+    data = load_execution_analysis(file_path)
 
     failure_grouping = data["failure_grouping"]
     comparison = data["passed_failed_comparison"]

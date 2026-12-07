@@ -1,0 +1,16 @@
+{
+  "execution_id": "EXEC-20261206-10FAIL-90DED9",
+  "project": "Synthetic QA Automation Project",
+  "framework": "Ruby Cucumber + Watir",
+  "environment": "QA",
+  "branch": "main",
+  "build_number": "EXEC-20261206-10FAIL-90DED9",
+  "started_at": "2026-12-06T14:06:24.052377+00:00",
+  "total_scenarios": 10,
+  "passed_scenarios": 0,
+  "failed_scenarios": 10,
+  "skipped_scenarios": 0,
+  "other_scenarios": 0,
+  "total_features": 4,
+  "data_type": "synthetic"
+}

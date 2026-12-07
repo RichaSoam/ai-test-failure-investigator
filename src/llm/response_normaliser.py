@@ -1,5 +1,9 @@
 
+import logging
 from typing import Any
+
+
+logger = logging.getLogger(__name__)
 
 
 def _to_string_list(value: Any) -> list[str]:
@@ -73,9 +77,9 @@ def normalise_investigation_response(
         for index, item in enumerate(evidence):
             # Discard empty objects, but do not invent evidence.
             if isinstance(item, dict) and not item:
-                print(
-                    f"WARNING: Discarding empty evidence item "
-                    f"at index {index}"
+                logger.warning(
+                    "Discarding empty evidence item at index %s",
+                    index,
                 )
                 continue
 

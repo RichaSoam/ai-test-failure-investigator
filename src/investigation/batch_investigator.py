@@ -88,16 +88,16 @@ def get_friendly_error(exc: Exception) -> str:
     return "This scenario could not be investigated. Please review the technical error."
 
 
-def load_checkpoint() -> tuple[list[dict], list[dict]]:
+def load_checkpoint(output_file: Path = OUTPUT_FILE) -> tuple[list[dict], list[dict]]:
     """
     Load previous results for the same execution.
     Successful investigations are retained; failed attempts can be retried.
     """
-    if not OUTPUT_FILE.exists():
+    if not output_file.exists():
         return [], []
 
     try:
-        data = json.loads(OUTPUT_FILE.read_text(encoding="utf-8"))
+        data = json.loads(output_file.read_text(encoding="utf-8"))
         report = data.get("report", {})
 
         investigations = report.get("investigations", [])
@@ -118,6 +118,7 @@ def save_investigation_results(
     total_failures: int,
     investigations: list[dict],
     errors: list[dict],
+    output_file: Path = OUTPUT_FILE,
 ) -> None:
     """Save progress atomically after each scenario."""
     insufficient_count = sum(
@@ -141,14 +142,14 @@ def save_investigation_results(
         "errors": errors,
     }
 
-    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    output_file.parent.mkdir(parents=True, exist_ok=True)
 
-    temporary_file = OUTPUT_FILE.with_suffix(".tmp")
+    temporary_file = output_file.with_suffix(".tmp")
     temporary_file.write_text(
         json.dumps(output, indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
-    temporary_file.replace(OUTPUT_FILE)
+    temporary_file.replace(output_file)
 
 
 def investigate_batch(
@@ -158,6 +159,7 @@ def investigate_batch(
     classifications: list[dict],
     application_knowledge: list[dict],
     historical_feedback: list[dict],
+    output_file: Path = OUTPUT_FILE,
 ) -> dict[str, Any]:
 
     if BATCH_DELAY_SECONDS < 0:
@@ -174,11 +176,11 @@ def investigate_batch(
     print(f"Maximum retries per scenario: {MAX_RETRIES}")
 
     # Resume only when the existing checkpoint belongs to this execution.
-    previous_investigations, previous_errors = load_checkpoint()
+    previous_investigations, previous_errors = load_checkpoint(output_file)
 
     if previous_investigations:
         previous_report = json.loads(
-            OUTPUT_FILE.read_text(encoding="utf-8")
+            output_file.read_text(encoding="utf-8")
         ).get("report", {})
 
         same_execution = (
@@ -309,6 +311,7 @@ def investigate_batch(
             total_failures=len(classifications),
             investigations=investigations,
             errors=errors,
+            output_file=output_file,
         )
 
         # Pace requests between scenarios, not after the final one.
@@ -330,7 +333,7 @@ def investigate_batch(
     print(f"Successfully investigated: {len(investigations)}")
     print(f"Insufficient evidence: {insufficient_count}")
     print(f"Investigation errors: {len(errors)}")
-    print(f"Saved report: {OUTPUT_FILE}")
+    print(f"Saved report: {output_file}")
 
     return {
         "report": {

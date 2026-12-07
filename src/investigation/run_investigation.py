@@ -73,6 +73,8 @@ def main():
         "application_version": "2.1",
         "current_step": "starting",
         "status": "started",
+        "core_analysis_file": "test_data/incoming/fresh_core_analysis.json",
+        "classification_file": "test_data/incoming/fresh_classification_results.json",
     }
 
     result = graph.invoke(initial_state)
